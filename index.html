@@ -30,18 +30,41 @@ h2.section{font:800 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;tex
 ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
 ul.list li{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px}
 ul.list li:first-child{border-top:0}
+ul.list .n{flex:0 0 40px;font:800 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent)}
 ul.list .d{flex:0 0 74px;font:700 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
 ul.list a{text-decoration:none;color:var(--ink)}
 ul.list a:hover{color:#1d4ed8}
 .dl{display:inline-block;margin-top:14px;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);text-align:center;padding:10px 20px 40px}
 @media(max-width:600px){article{padding:22px 18px}h1.title{font-size:24px}nav.links a{margin-left:12px}.tag{display:none}}
+
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.chip{flex:none}}
+.searchbar{display:flex;gap:10px;margin:0 0 14px}
+.searchbar input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip,.tag2{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag2{font-size:11px;padding:3px 9px;color:var(--muted)}
+#count{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);margin:0 0 10px}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.res .meta{font:700 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);margin:0 0 4px}
+.res .hd{font:700 17px/1.35 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.res .hd:hover{color:#1d4ed8}
+.res p{margin:6px 0 8px;font-size:15px;line-height:1.5}
+.res .src{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+mark{background:#ffe08a;padding:0 1px}
+#more{font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.none{color:var(--muted)}
+.homesearch{display:flex;gap:8px;margin:0 0 20px}
+.homesearch input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px}
+.homesearch button{font:700 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:0 16px;border:0;border-radius:8px;background:var(--navy);color:#fff}
 </style></head><body>
 <header class="top"><div class="wrap">
 <div><a class="brand" href="index.html">NIL <span>SHEET</span></a><div class="tag">Daily NIL intel · powered by FanQuake</div></div>
-<nav class="links"><a href="index.html">Latest</a><a href="archive.html">Archive</a></nav>
+<nav class="links"><a href="index.html">Latest</a><a href="search.html">Search</a><a href="archive.html">Archive</a></nav>
 </div></header>
-<main><div class="wrap"><article><p class="kicker">Monday, November 30, 2026</p><h1 class="title">Today in NIL: The PCSA slips a week; schools keep coaches to save roster money (Nov 30)</h1><h2 id="nil-brief---november-30">NIL Brief - November 30</h2>
+<main><div class="wrap"><form class="homesearch" action="search.html"><input name="q" type="search" placeholder="Search every issue…"><button>Search</button></form><article><p class="kicker">Issue #74 · Monday, November 30, 2026</p><h1 class="title">Today in NIL: The PCSA slips a week; schools keep coaches to save roster money (Nov 30)</h1><h2 id="nil-brief---november-30">NIL Brief - November 30</h2>
 <p><em>The PCSA slips a week; schools keep coaches to save roster money</em></p>
 <h3 id="top-stories">🔥 Top Stories</h3>
 <ul>
@@ -67,6 +90,6 @@ footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(-
 <li><strong>RallyFuel keeps building search traffic with ranking pages.</strong> The fan-funded NIL marketplace updated its “Big Ten NIL Rankings” page today, listing the conference’s top football earners and where each player is now. Same approach as its sport-by-sport “NIL Score” lists: steady, data-driven pages built to rank on Google. <a href="https://blog.rallyfuel.com/big-ten-nil-earners-2025/">RallyFuel</a></li>
 </ul>
 <p>-NIL Sheet</p>
-</article><h2 class="section">Recent issues</h2><ul class="list"><li><span class="d">Nov 29</span><a href="issues/2026-11-29.html">Today in NIL: LSU&#x27;s $60M expulsion math; the portal opened early (Nov 29)</a></li><li><span class="d">Nov 28</span><a href="issues/2026-11-28.html">NIL AM - SEC&#x27;s LSU PR war exposed; PCSA amendment pileup [Nov 28]</a></li><li><span class="d">Nov 27</span><a href="issues/2026-11-27.html">Morning NIL (Nov 27): SEC sues LSU&#x27;s coach; House bill counts every NIL dollar</a></li><li><span class="d">Nov 26</span><a href="issues/2026-11-26.html">Nov 26 NIL: SEC loses in court, and now wants a luxury tax</a></li><li><span class="d">Nov 25</span><a href="issues/2026-11-25.html">PCSA gets a December floor slot; SEC set to vote on - NIL brief, Nov 25</a></li><li><span class="d">Nov 24</span><a href="issues/2026-11-24.html">NIL Daily - Nov 24 - SEC moves to expel LSU; House sets PCSA amendment deadline</a></li><li><span class="d">Nov 23</span><a href="issues/2026-11-23.html">Today in NIL: Retention season opens: pay more or get poached (Nov 23)</a></li><li><span class="d">Nov 22</span><a href="issues/2026-11-22.html">NIL AM - UNC&#x27;s paper trail behind the PCSA&#x27;s 22-school rewrite [Nov 22]</a></li><li><span class="d">Nov 21</span><a href="issues/2026-11-21.html">Morning NIL (Nov 21): PCSA rewrite drops; House clock starts Nov 30</a></li><li><span class="d">Nov 20</span><a href="issues/2026-11-20.html">Nov 20 NIL: SEC&#x27;s player contract sparks an agent boycott</a></li><li><span class="d">Nov 19</span><a href="issues/2026-11-19.html">Power 4 circles an SEC luxury tax; PCSA on life support - NIL brief, Nov 19</a></li><li><span class="d">Nov 18</span><a href="issues/2026-11-18.html">NIL Daily - Nov 18 - Ex-Iowa State AD: &quot;Our industry is laundering money&quot;</a></li><li><span class="d">Nov 17</span><a href="issues/2026-11-17.html">Today in NIL: Players Era pays KU $3.1M; GG Banks gets a logo at 17 (Nov 17)</a></li><li><span class="d">Nov 16</span><a href="issues/2026-11-16.html">NIL AM - Rivers&#x27; $234K day one; LeBron &amp; KD go prep NIL [Nov 16]</a></li></ul><a class="dl" href="archive.html">See all 69 issues &rarr;</a></div></main>
+</article><h2 class="section">Recent issues</h2><ul class="list"><li><span class="n">#73</span><span class="d">Nov 29</span><a href="issues/2026-11-29.html">Today in NIL: LSU&#x27;s $60M expulsion math; the portal opened early (Nov 29)</a></li><li><span class="n">#72</span><span class="d">Nov 28</span><a href="issues/2026-11-28.html">NIL AM - SEC&#x27;s LSU PR war exposed; PCSA amendment pileup [Nov 28]</a></li><li><span class="n">#71</span><span class="d">Nov 27</span><a href="issues/2026-11-27.html">Morning NIL (Nov 27): SEC sues LSU&#x27;s coach; House bill counts every NIL dollar</a></li><li><span class="n">#70</span><span class="d">Nov 26</span><a href="issues/2026-11-26.html">Nov 26 NIL: SEC loses in court, and now wants a luxury tax</a></li><li><span class="n">#69</span><span class="d">Nov 25</span><a href="issues/2026-11-25.html">PCSA gets a December floor slot; SEC set to vote on - NIL brief, Nov 25</a></li><li><span class="n">#68</span><span class="d">Nov 24</span><a href="issues/2026-11-24.html">NIL Daily - Nov 24 - SEC moves to expel LSU; House sets PCSA amendment deadline</a></li><li><span class="n">#67</span><span class="d">Nov 23</span><a href="issues/2026-11-23.html">Today in NIL: Retention season opens: pay more or get poached (Nov 23)</a></li><li><span class="n">#66</span><span class="d">Nov 22</span><a href="issues/2026-11-22.html">NIL AM - UNC&#x27;s paper trail behind the PCSA&#x27;s 22-school rewrite [Nov 22]</a></li><li><span class="n">#65</span><span class="d">Nov 21</span><a href="issues/2026-11-21.html">Morning NIL (Nov 21): PCSA rewrite drops; House clock starts Nov 30</a></li><li><span class="n">#64</span><span class="d">Nov 20</span><a href="issues/2026-11-20.html">Nov 20 NIL: SEC&#x27;s player contract sparks an agent boycott</a></li><li><span class="n">#63</span><span class="d">Nov 19</span><a href="issues/2026-11-19.html">Power 4 circles an SEC luxury tax; PCSA on life support - NIL brief, Nov 19</a></li><li><span class="n">#62</span><span class="d">Nov 18</span><a href="issues/2026-11-18.html">NIL Daily - Nov 18 - Ex-Iowa State AD: &quot;Our industry is laundering money&quot;</a></li><li><span class="n">#61</span><span class="d">Nov 17</span><a href="issues/2026-11-17.html">Today in NIL: Players Era pays KU $3.1M; GG Banks gets a logo at 17 (Nov 17)</a></li><li><span class="n">#60</span><span class="d">Nov 16</span><a href="issues/2026-11-16.html">NIL AM - Rivers&#x27; $234K day one; LeBron &amp; KD go prep NIL [Nov 16]</a></li></ul><a class="dl" href="archive.html">See all 69 issues &rarr;</a></div></main>
 <footer>NIL Sheet · daily NIL brief · powered by FanQuake · sources linked in each story</footer>
 </body></html>

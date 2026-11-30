@@ -30,18 +30,41 @@ h2.section{font:800 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;tex
 ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
 ul.list li{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px}
 ul.list li:first-child{border-top:0}
+ul.list .n{flex:0 0 40px;font:800 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent)}
 ul.list .d{flex:0 0 74px;font:700 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
 ul.list a{text-decoration:none;color:var(--ink)}
 ul.list a:hover{color:#1d4ed8}
 .dl{display:inline-block;margin-top:14px;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);text-align:center;padding:10px 20px 40px}
 @media(max-width:600px){article{padding:22px 18px}h1.title{font-size:24px}nav.links a{margin-left:12px}.tag{display:none}}
+
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.chip{flex:none}}
+.searchbar{display:flex;gap:10px;margin:0 0 14px}
+.searchbar input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip,.tag2{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag2{font-size:11px;padding:3px 9px;color:var(--muted)}
+#count{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);margin:0 0 10px}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.res .meta{font:700 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);margin:0 0 4px}
+.res .hd{font:700 17px/1.35 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.res .hd:hover{color:#1d4ed8}
+.res p{margin:6px 0 8px;font-size:15px;line-height:1.5}
+.res .src{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+mark{background:#ffe08a;padding:0 1px}
+#more{font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.none{color:var(--muted)}
+.homesearch{display:flex;gap:8px;margin:0 0 20px}
+.homesearch input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px}
+.homesearch button{font:700 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:0 16px;border:0;border-radius:8px;background:var(--navy);color:#fff}
 </style></head><body>
 <header class="top"><div class="wrap">
 <div><a class="brand" href="../index.html">NIL <span>SHEET</span></a><div class="tag">Daily NIL intel · powered by FanQuake</div></div>
-<nav class="links"><a href="../index.html">Latest</a><a href="../archive.html">Archive</a></nav>
+<nav class="links"><a href="../index.html">Latest</a><a href="../search.html">Search</a><a href="../archive.html">Archive</a></nav>
 </div></header>
-<main><div class="wrap"><article><p class="kicker">Tuesday, September 29, 2026</p><h1 class="title">Morning NIL (Sept 29): Senate says 77-22, House says see you Nov 9</h1><p>The PCSA cleared the Senate 77-22 and now sits with a House that's gone until after the midterms. Meanwhile, conduct clauses are docking a $2M pass rusher and a cat food brand is signing mascots.</p>
+<main><div class="wrap"><article><p class="kicker">Issue #16 · Tuesday, September 29, 2026</p><h1 class="title">Morning NIL (Sept 29): Senate says 77-22, House says see you Nov 9</h1><p>The PCSA cleared the Senate 77-22 and now sits with a House that's gone until after the midterms. Meanwhile, conduct clauses are docking a $2M pass rusher and a cat food brand is signing mascots.</p>
 <h2 id="top-stories">TOP STORIES</h2>
 <p><strong>Senate passes the PCSA 77-22, the first time either chamber has approved federal college sports legislation</strong></p>
 <p>Late Monday the Senate passed the Cruz-Cantwell Protect College Sports Act 77-22, after nearly six hours of debate and votes on seven floor amendments. It's the furthest any of the 40+ college sports bills filed in the past six years has gotten. Per On3's Pete Nakos and CBS Sports, the core of the bill: the NCAA and its members get a limited antitrust exemption to enforce transfer and eligibility rules (one penalty-free transfer, with exceptions for a coaching change, a cut sport or misconduct, plus the five-year age-based clock). Schools can pay athletes from three buckets: the $21.6M House cap, a new $22.5M retention fund (which schools lose if they miss graduation/academic benchmarks) and $5M reserved for women's and Olympic sports, so roughly $48.8M-$50M per school per year. The bill also creates a national agent registry with fees capped at 5%, adds the "Lane Kiffin Rule" (no in-season FBS coaching jumps, including coordinators), and preempts state NIL laws. The NIL detail that matters: it writes the House settlement's "associated entity" definition into law, so multimedia rights holders and third parties must certify that the school isn't the real source of NIL money being used to get around the cap. Cruz on the floor: "It protects NIL opportunities because student-athletes deserve the opportunity to benefit from their talent without being taken advantage of by unscrupulous agents and backdoor deals." Trump on Truth Social: "It will not only save college sports, it will save the colleges themselves," and he credited Yankees president Randy Levine. Why it matters: if this becomes law, booster/collective and rights-holder NIL gets policed as disguised pay, and verifiable third-party fair-market deals become the cleanest uncapped money in the system.</p>
@@ -63,6 +86,6 @@ footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(-
 <p><strong>Friskies (Nestle Purina) x six college cat mascots: Truman (Mizzou), Aubie (Auburn), Cosmo (BYU), Wilbur and Wilma (Arizona), Will D. Cat (Villanova)</strong></p>
 <p>Undisclosed, institutional tier. Mechanic: a "Certified Frisky" roster where each team's first score in every regular-season game triggers a 10,000-meal donation to Greater Good Charities, up to 500,000 meals this season. Channel: Friskies Instagram/Facebook/YouTube plus in-stadium, sold through the rights holders (Playfly for Auburn/BYU/Villanova, Learfield for Mizzou, Arizona Sports Enterprises). It builds on Friskies' Arizona March Madness points-for-meals promo. Brand director Jason Dolan: "Every great program starts with great recruits." Why it matters: brands are running "NIL" campaigns with no athlete involved. The rights holders own the mascot, collect the fee, and pay nothing to athletes or the CSC. The game-triggered, cause-linked format is exactly the kind of fan-activation mechanic a marketplace could run with real athletes.</p>
 <p>Source: <a href="https://finance.yahoo.com/media-advertising/articles/friskies-signs-college-cat-mascots-140000009.html"><u>PR Newswire via Yahoo Finance</u></a>; <a href="https://abc17news.com/sports/2026/09/28/truman-the-tiger-lands-nil-deal/"><u>ABC17 News</u></a></p>
-</article><div class="pager"><a href="2026-09-28.html">&larr; Sep 28</a><a href="../archive.html">All issues</a><a href="2026-09-30.html">Sep 30 &rarr;</a></div></div></main>
+</article><div class="pager"><a href="2026-09-28.html">&larr; #15 · Sep 28</a><a href="../archive.html">All issues</a><a href="2026-09-30.html">#17 · Sep 30 &rarr;</a></div></div></main>
 <footer>NIL Sheet · daily NIL brief · powered by FanQuake · sources linked in each story</footer>
 </body></html>

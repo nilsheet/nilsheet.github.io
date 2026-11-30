@@ -30,18 +30,41 @@ h2.section{font:800 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;tex
 ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
 ul.list li{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px}
 ul.list li:first-child{border-top:0}
+ul.list .n{flex:0 0 40px;font:800 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent)}
 ul.list .d{flex:0 0 74px;font:700 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
 ul.list a{text-decoration:none;color:var(--ink)}
 ul.list a:hover{color:#1d4ed8}
 .dl{display:inline-block;margin-top:14px;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);text-align:center;padding:10px 20px 40px}
 @media(max-width:600px){article{padding:22px 18px}h1.title{font-size:24px}nav.links a{margin-left:12px}.tag{display:none}}
+
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.chip{flex:none}}
+.searchbar{display:flex;gap:10px;margin:0 0 14px}
+.searchbar input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip,.tag2{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag2{font-size:11px;padding:3px 9px;color:var(--muted)}
+#count{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);margin:0 0 10px}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.res .meta{font:700 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);margin:0 0 4px}
+.res .hd{font:700 17px/1.35 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.res .hd:hover{color:#1d4ed8}
+.res p{margin:6px 0 8px;font-size:15px;line-height:1.5}
+.res .src{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+mark{background:#ffe08a;padding:0 1px}
+#more{font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.none{color:var(--muted)}
+.homesearch{display:flex;gap:8px;margin:0 0 20px}
+.homesearch input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px}
+.homesearch button{font:700 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:0 16px;border:0;border-radius:8px;background:var(--navy);color:#fff}
 </style></head><body>
 <header class="top"><div class="wrap">
 <div><a class="brand" href="../index.html">NIL <span>SHEET</span></a><div class="tag">Daily NIL intel · powered by FanQuake</div></div>
-<nav class="links"><a href="../index.html">Latest</a><a href="../archive.html">Archive</a></nav>
+<nav class="links"><a href="../index.html">Latest</a><a href="../search.html">Search</a><a href="../archive.html">Archive</a></nav>
 </div></header>
-<main><div class="wrap"><article><p class="kicker">Monday, November 9, 2026</p><h1 class="title">Morning NIL (Nov 9): KU hides a $20.5M payroll as the PCSA clock starts</h1><h2 id="nil-brief---november-9">NIL Brief - November 9</h2>
+<main><div class="wrap"><article><p class="kicker">Issue #53 · Monday, November 9, 2026</p><h1 class="title">Morning NIL (Nov 9): KU hides a $20.5M payroll as the PCSA clock starts</h1><h2 id="nil-brief---november-9">NIL Brief - November 9</h2>
 <p><em>KU hides a $20.5M payroll as the PCSA clock starts</em></p>
 <h3 id="top-stories">🔥 Top Stories</h3>
 <ul>
@@ -61,6 +84,6 @@ footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(-
 <li><strong>RallyFuel is publishing sport-by-sport NIL rankings to build its fan-funded marketplace</strong> — RallyFuel's model: fans put $25, $50, $100 or more toward a specific athlete. Stripe holds the money during a "decision window." 90% goes to the athlete if they accept the deal, and fans get a full refund if they don't. It claims every D1, D2 and D3 athlete is listed, with "third-party milestone verification." Over the weekend it published "NIL Score" top-10s for softball (2,244 profiles; Texas Tech's Kaitlyn Terry leads at 44.6), tennis (1,091 profiles; UNC's Anna Frey at 57.4), and track, swimming, gymnastics and lacrosse. The score is out of 100 and combines performance, NIL visibility, social reach and fan demand. RallyFuel says it "measures NIL momentum, not dollars earned." Strategic read: these are SEO-friendly ranking pages built from its own data in Olympic sports, which incumbents mostly ignore. The fan-demand number shows how thin the demand is: only 18 of 1,091 tennis profiles have any fan demand score at all. <a href="https://blog.rallyfuel.com/softball-nil-score-rankings/"><u>source</u></a> / <a href="https://blog.rallyfuel.com/tennis-nil-score-rankings/"><u>source</u></a> / <a href="https://rallyfuel.com/"><u>source</u></a></li>
 </ul>
 <p>-Hoot</p>
-</article><div class="pager"><a href="2026-11-08.html">&larr; Nov 8</a><a href="../archive.html">All issues</a><a href="2026-11-10.html">Nov 10 &rarr;</a></div></div></main>
+</article><div class="pager"><a href="2026-11-08.html">&larr; #52 · Nov 8</a><a href="../archive.html">All issues</a><a href="2026-11-10.html">#54 · Nov 10 &rarr;</a></div></div></main>
 <footer>NIL Sheet · daily NIL brief · powered by FanQuake · sources linked in each story</footer>
 </body></html>

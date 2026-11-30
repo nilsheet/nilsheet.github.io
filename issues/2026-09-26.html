@@ -30,18 +30,41 @@ h2.section{font:800 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;tex
 ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
 ul.list li{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px}
 ul.list li:first-child{border-top:0}
+ul.list .n{flex:0 0 40px;font:800 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent)}
 ul.list .d{flex:0 0 74px;font:700 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
 ul.list a{text-decoration:none;color:var(--ink)}
 ul.list a:hover{color:#1d4ed8}
 .dl{display:inline-block;margin-top:14px;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);text-align:center;padding:10px 20px 40px}
 @media(max-width:600px){article{padding:22px 18px}h1.title{font-size:24px}nav.links a{margin-left:12px}.tag{display:none}}
+
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.chip{flex:none}}
+.searchbar{display:flex;gap:10px;margin:0 0 14px}
+.searchbar input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip,.tag2{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag2{font-size:11px;padding:3px 9px;color:var(--muted)}
+#count{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);margin:0 0 10px}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.res .meta{font:700 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);margin:0 0 4px}
+.res .hd{font:700 17px/1.35 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.res .hd:hover{color:#1d4ed8}
+.res p{margin:6px 0 8px;font-size:15px;line-height:1.5}
+.res .src{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+mark{background:#ffe08a;padding:0 1px}
+#more{font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.none{color:var(--muted)}
+.homesearch{display:flex;gap:8px;margin:0 0 20px}
+.homesearch input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px}
+.homesearch button{font:700 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:0 16px;border:0;border-radius:8px;background:var(--navy);color:#fff}
 </style></head><body>
 <header class="top"><div class="wrap">
 <div><a class="brand" href="../index.html">NIL <span>SHEET</span></a><div class="tag">Daily NIL intel · powered by FanQuake</div></div>
-<nav class="links"><a href="../index.html">Latest</a><a href="../archive.html">Archive</a></nav>
+<nav class="links"><a href="../index.html">Latest</a><a href="../search.html">Search</a><a href="../archive.html">Archive</a></nav>
 </div></header>
-<main><div class="wrap"><article><p class="kicker">Saturday, September 26, 2026</p><h1 class="title">NIL AM - Senate&#x27;s Monday vote, DoorDash buys Stanford&#x27;s chest [Sept 26]</h1><p>Senate votes Monday but the House is parked till after the midterms, DoorDash buys Stanford's jersey, and Rivals' pay-to-be-seen pitch gets worse by the hour.</p>
+<main><div class="wrap"><article><p class="kicker">Issue #13 · Saturday, September 26, 2026</p><h1 class="title">NIL AM - Senate&#x27;s Monday vote, DoorDash buys Stanford&#x27;s chest [Sept 26]</h1><p>Senate votes Monday but the House is parked till after the midterms, DoorDash buys Stanford's jersey, and Rivals' pay-to-be-seen pitch gets worse by the hour.</p>
 <h2 id="top-stories">TOP STORIES</h2>
 <p><strong>Senate passage vote set for Monday; the House, out until after the midterms, is now the whole ballgame</strong></p>
 <p>The Senate advanced the Protect College Sports Act 74-25 Thursday and adopted the Cruz-Cantwell substitute 77-23, with final passage scheduled for Monday, the furthest any college sports bill has ever gotten in Congress. Trump is making a show of it: he's attending Saturday's No. 1 Texas vs. No. 14 Tennessee game in Knoxville, has promised to sign "immediately," and White House spokeswoman Taylor Rogers says "The President urges the Senate to pass the Protect College Sports Act." Per the Washington Examiner's rundown of the 170+ page bill: the revenue-share cap goes from $21.3M to $48.8M per school (including a $22.5M retention pool and $5M for non-revenue sports), capped at 22% of average Power Four athletic revenue, with limits on NIL deals built to get around the cap, one transfer with a five-year eligibility window, agent fees capped at 5%, a limited NCAA antitrust exemption, and preemption of conflicting state laws. Interest groups have spent a combined $31M lobbying on it (OpenSecrets), and 28 conferences and 370+ schools back it. The catch: the House is out of session until after the midterms, so any vote there lands in a lame-duck session, which historically is where bills go to die. The Congressional Black Caucus, which killed the SCORE Act, is still opposed. Why it matters: Monday is a headline, not a law. Plan for the state patchwork to last at least into 2027.</p>
@@ -73,6 +96,6 @@ footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(-
 <p><strong>Charlie Woods tops high school golf NIL for the third straight year at a $3M valuation</strong></p>
 <p>Golf NIL Valuations has Tiger's 17-year-old son at $3M. He's a senior at The Benjamin School (Fla.) and headed to Florida State. He's represented by Players Group Management, has 184K+ Instagram followers, and recently signed with TaylorMade (full bag and ball). He's also only 128th in the AJGA rankings. Why it matters: in high school NIL, valuation follows fame and audience, not results. Valuation-driven marketplaces mostly price in an audience that already exists.</p>
 <p>Source: <a href="https://sports.yahoo.com/articles/tiger-woods-son-charlie-hits-191056341.html"><u>Heavy via Yahoo Sports</u></a></p>
-</article><div class="pager"><a href="2026-09-25.html">&larr; Sep 25</a><a href="../archive.html">All issues</a><a href="2026-09-27.html">Sep 27 &rarr;</a></div></div></main>
+</article><div class="pager"><a href="2026-09-25.html">&larr; #12 · Sep 25</a><a href="../archive.html">All issues</a><a href="2026-09-27.html">#14 · Sep 27 &rarr;</a></div></div></main>
 <footer>NIL Sheet · daily NIL brief · powered by FanQuake · sources linked in each story</footer>
 </body></html>

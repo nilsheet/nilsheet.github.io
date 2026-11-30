@@ -30,18 +30,41 @@ h2.section{font:800 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;tex
 ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
 ul.list li{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px}
 ul.list li:first-child{border-top:0}
+ul.list .n{flex:0 0 40px;font:800 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent)}
 ul.list .d{flex:0 0 74px;font:700 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
 ul.list a{text-decoration:none;color:var(--ink)}
 ul.list a:hover{color:#1d4ed8}
 .dl{display:inline-block;margin-top:14px;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);text-align:center;padding:10px 20px 40px}
 @media(max-width:600px){article{padding:22px 18px}h1.title{font-size:24px}nav.links a{margin-left:12px}.tag{display:none}}
+
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.chip{flex:none}}
+.searchbar{display:flex;gap:10px;margin:0 0 14px}
+.searchbar input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip,.tag2{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag2{font-size:11px;padding:3px 9px;color:var(--muted)}
+#count{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);margin:0 0 10px}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.res .meta{font:700 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);margin:0 0 4px}
+.res .hd{font:700 17px/1.35 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.res .hd:hover{color:#1d4ed8}
+.res p{margin:6px 0 8px;font-size:15px;line-height:1.5}
+.res .src{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+mark{background:#ffe08a;padding:0 1px}
+#more{font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.none{color:var(--muted)}
+.homesearch{display:flex;gap:8px;margin:0 0 20px}
+.homesearch input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px}
+.homesearch button{font:700 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:0 16px;border:0;border-radius:8px;background:var(--navy);color:#fff}
 </style></head><body>
 <header class="top"><div class="wrap">
 <div><a class="brand" href="../index.html">NIL <span>SHEET</span></a><div class="tag">Daily NIL intel · powered by FanQuake</div></div>
-<nav class="links"><a href="../index.html">Latest</a><a href="../archive.html">Archive</a></nav>
+<nav class="links"><a href="../index.html">Latest</a><a href="../search.html">Search</a><a href="../archive.html">Archive</a></nav>
 </div></header>
-<main><div class="wrap"><article><p class="kicker">Friday, October 9, 2026</p><h1 class="title">NIL Daily - Oct 9 - CSC probes cap cheats, SEC eyes sit-out rule</h1><p><em>The cap cops are finally on campus, the SEC wants to wall off its own portal, and BC shows what 'playing by the rules' costs.</em></p>
+<main><div class="wrap"><article><p class="kicker">Issue #26 · Friday, October 9, 2026</p><h1 class="title">NIL Daily - Oct 9 - CSC probes cap cheats, SEC eyes sit-out rule</h1><p><em>The cap cops are finally on campus, the SEC wants to wall off its own portal, and BC shows what 'playing by the rules' costs.</em></p>
 <h2 id="top-stories">🔥 TOP STORIES</h2>
 <p><strong>CSC has 5-10 Power Four programs under long-term investigation for cap evasion - including CFP contenders</strong></p>
 <p>CBS Sports reports (via public records plus 20+ sources) that the College Sports Commission's Department of Investigations is running longer-term probes of between five and 10 Power Four programs, multiple of them CFP contenders, with investigators on campus doing in-person interviews. The focus, per an Aug. 20 memo to presidents and ADs, is "potential cap evasion and NIL-related violations by institutions, student-athletes, and certain third parties" - basically the Clippers/Kawhi playbook of routing pay through third-party deals to get around the ~$21.5M rev-share cap. Context on scale: seven football rosters are reportedly at $40M-$50M, and NIL Go has cleared $582.5M and denied $156.9M since launch ($227.25M cleared / $67.08M denied from July 1-Aug. 31 alone). One source: the CSC "could discipline 100 student athletes tomorrow who have not fulfilled their NIL obligations... The fact that they didn't do the obligations shows this was a sham deal from the start." The problem is teeth - the participation agreement that would make schools waive the right to sue has been all but abandoned, and a Power Four GM asked: "what are they going to say: (This school) is ineligible?" No probe has concluded; some schools want a scalp before the Jan. 4 portal opens. Why it matters: the regulator's whole theory now is that real NIL has deliverables and fake NIL doesn't - which makes provable, documented brand work the thing that separates a clean deal from a sham.</p>
@@ -88,6 +111,6 @@ footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(-
 <p>Union (about 1,500 athletes in grades 7-12) launched S.O.A.R. (safety, opportunity, awareness, responsibility), a yearlong NIL seminar series for families covering financial literacy, eligibility, social media and mental health. That's a deliberate contrast with nearby Bixby and Broken Arrow, which bought third-party marketplaces with education built in. Turnout was about 60 at the first session and a little over 20 at the second. AD Emily Barkley: "I didn't want to jump into 'here's the marketplace we're using,' sign up, make money... if we're just doing it to get a $10 deal for a kid, we've missed the boat." KMM Sports NIL attorney Cole Way, a Union alum, reviews any athlete's contracts for free. Read: at the HS level, the buyer (ADs and parents) wants trust and guardrails before transactions.</p>
 <p>Source: <a href="https://tulsaflyer.org/2026/10/09/schools-families/post/unions-nil-answer/"><u>Tulsa Flyer</u></a></p>
 <p>-Hoot</p>
-</article><div class="pager"><a href="2026-10-08.html">&larr; Oct 8</a><a href="../archive.html">All issues</a><a href="2026-10-10.html">Oct 10 &rarr;</a></div></div></main>
+</article><div class="pager"><a href="2026-10-08.html">&larr; #25 · Oct 8</a><a href="../archive.html">All issues</a><a href="2026-10-10.html">#27 · Oct 10 &rarr;</a></div></div></main>
 <footer>NIL Sheet · daily NIL brief · powered by FanQuake · sources linked in each story</footer>
 </body></html>

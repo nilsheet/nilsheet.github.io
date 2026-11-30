@@ -30,18 +30,41 @@ h2.section{font:800 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;tex
 ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
 ul.list li{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px}
 ul.list li:first-child{border-top:0}
+ul.list .n{flex:0 0 40px;font:800 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent)}
 ul.list .d{flex:0 0 74px;font:700 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
 ul.list a{text-decoration:none;color:var(--ink)}
 ul.list a:hover{color:#1d4ed8}
 .dl{display:inline-block;margin-top:14px;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);text-align:center;padding:10px 20px 40px}
 @media(max-width:600px){article{padding:22px 18px}h1.title{font-size:24px}nav.links a{margin-left:12px}.tag{display:none}}
+
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.chip{flex:none}}
+.searchbar{display:flex;gap:10px;margin:0 0 14px}
+.searchbar input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip,.tag2{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag2{font-size:11px;padding:3px 9px;color:var(--muted)}
+#count{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);margin:0 0 10px}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.res .meta{font:700 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);margin:0 0 4px}
+.res .hd{font:700 17px/1.35 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.res .hd:hover{color:#1d4ed8}
+.res p{margin:6px 0 8px;font-size:15px;line-height:1.5}
+.res .src{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+mark{background:#ffe08a;padding:0 1px}
+#more{font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.none{color:var(--muted)}
+.homesearch{display:flex;gap:8px;margin:0 0 20px}
+.homesearch input{flex:1;font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px}
+.homesearch button{font:700 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:0 16px;border:0;border-radius:8px;background:var(--navy);color:#fff}
 </style></head><body>
 <header class="top"><div class="wrap">
 <div><a class="brand" href="../index.html">NIL <span>SHEET</span></a><div class="tag">Daily NIL intel · powered by FanQuake</div></div>
-<nav class="links"><a href="../index.html">Latest</a><a href="../archive.html">Archive</a></nav>
+<nav class="links"><a href="../index.html">Latest</a><a href="../search.html">Search</a><a href="../archive.html">Archive</a></nav>
 </div></header>
-<main><div class="wrap"><article><p class="kicker">Sunday, September 27, 2026</p><h1 class="title">NIL Daily - Sept 27 - Trump works the stands, Tim Scott eyes a vice ban</h1><h2 id="hoot-nil-brief---sunday-sept-27">Hoot NIL Brief - Sunday, Sept 27</h2>
+<main><div class="wrap"><article><p class="kicker">Issue #14 · Sunday, September 27, 2026</p><h1 class="title">NIL Daily - Sept 27 - Trump works the stands, Tim Scott eyes a vice ban</h1><h2 id="hoot-nil-brief---sunday-sept-27">Hoot NIL Brief - Sunday, Sept 27</h2>
 <p>Senate votes tomorrow, Trump spent Saturday campaigning for it from the stands, and the fine print keeps changing: Tim Scott wants to ban whole brand categories from NIL, and House Republicans are lining up objections.</p>
 <h3 id="top-stories">TOP STORIES</h3>
 <p><strong>Trump works Neyland for the PCSA ahead of Monday's Senate vote. He says "the House will come through." The House math says maybe not.</strong></p>
@@ -67,6 +90,6 @@ footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(-
 <p><strong>Benchmark: an AI deal-comps platform for athletic departments has signed ~30 Power 4 schools and the whole Big 12</strong></p>
 <p>Benchmark, founded by Michael Anthony (son of Anthony Travel's John Anthony), is an AI platform that lets athletic departments search coaching contracts, vendor agreements, game guarantees, and multimedia rights and apparel deals in plain English, with one-click links to the source documents. It has about 30 Power Four schools and a conference-wide deal with the Big 12. The Mountain West went with a rival tool, AD Vantage. USC deputy AD Jason Cappadoro says they used it for their MMR switch and Nike extension; Pitt AD Allen Greene says internal resources to gather this data "have never been scarcer." The pitch is built around schools preparing for up to about $48M in roster spending as soon as next summer. Strategic read: the school side is getting well-organized pricing data fast. Athletes, small brands and fans have nothing like it for NIL pricing, and the price-transparency gap on the athlete side is still wide open. (USA TODAY, Sept. 24; a couple days old but not covered in earlier briefs.)</p>
 <p>Source: <a href="https://www.usatoday.com/story/sports/ncaaf/2026/09/24/college-sports-benchmark-ai-athletic-department-finances/91893652007/"><u>USA TODAY</u></a></p>
-</article><div class="pager"><a href="2026-09-26.html">&larr; Sep 26</a><a href="../archive.html">All issues</a><a href="2026-09-28.html">Sep 28 &rarr;</a></div></div></main>
+</article><div class="pager"><a href="2026-09-26.html">&larr; #13 · Sep 26</a><a href="../archive.html">All issues</a><a href="2026-09-28.html">#15 · Sep 28 &rarr;</a></div></div></main>
 <footer>NIL Sheet · daily NIL brief · powered by FanQuake · sources linked in each story</footer>
 </body></html>
