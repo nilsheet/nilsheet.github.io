@@ -179,13 +179,15 @@ def email_html(i):
     for k, v in sty.items():
         content = content.replace(k, v)
     content = re.sub(r"<h([23]) id=\"[^\"]*\">", lambda m: sty[f"<h{m.group(1)}>"][:-1] + ">", content)
+    live = os.environ.get("NILSHEET_SITE_LIVE", "1") == "1"
+    head = (f'NIL Sheet · {html.escape(nice_date(i))} · <a href="{url}">Read on the web</a> · '
+            f'<a href="{SITE_URL}/archive.html">Full archive</a>') if live else f'NIL Sheet · {html.escape(nice_date(i))}'
+    foot = (f'NIL Sheet · powered by FanQuake · <a href="{SITE_URL}">{SITE_URL.replace("https://", "")}</a>'
+            if live else 'NIL Sheet · powered by FanQuake')
     return (f'<div style="font-family:Georgia,serif;font-size:15px;line-height:1.55;color:#14161c;max-width:720px;">'
-            f'<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#5b6170;margin:0 0 14px;">'
-            f'NIL Sheet · {html.escape(nice_date(i))} · <a href="{url}">Read on the web</a> · '
-            f'<a href="{SITE_URL}/archive.html">Full archive</a></p>'
+            f'<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#5b6170;margin:0 0 14px;">{head}</p>'
             f'{content}'
-            f'<p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#5b6170;margin-top:24px;">'
-            f'NIL Sheet · powered by FanQuake · <a href="{SITE_URL}">{SITE_URL.replace("https://", "")}</a></p></div>')
+            f'<p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#5b6170;margin-top:24px;">{foot}</p></div>')
 
 
 def build_docx(issues):
