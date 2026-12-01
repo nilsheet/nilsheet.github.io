@@ -470,7 +470,7 @@ def home_page(issues, newest, n_stories, promo):
 SERVICES = [
     ("Contracts", "Drafting and review of NIL, endorsement, sponsorship, licensing and revenue-share agreements, with a plain-English written opinion on the terms and the risks."),
     ("Counsel", "A lawyer to call when decisions come up: new offers, renewals, conduct clauses, exclusivity, and exactly what a deal commits you to."),
-    ("Negotiation", "Push back on the terms that move money: payment timing, payout holds, termination rights, exclusivity and usage rights."),
+    ("Deal review", "Know the terms that move money before you sign: payment timing, payout holds, termination rights, exclusivity and usage rights."),
     ("Strategy", "A brand and deal plan built around your audience, your sport and the market, not just this year's offer."),
     ("Career planning", "Look past the next deal: eligibility windows, transfer decisions, the jump to the pros, and life after the game."),
     ("Expert network", "Need a financial advisor, CPA, agent, publicist or marketing team? Introductions to trusted specialists, so every part of your career is covered."),
@@ -513,10 +513,10 @@ def counsel_page(promo):
              '<h3 class="month">How it works</h3><div class="steps">'
              '<div class="step"><b>1</b><h4>Send the deal or the question</h4><p>Email the contract, the offer or what you are trying to figure out.</p></div>'
              '<div class="step"><b>2</b><h4>Get a written opinion or a plan</h4><p>What the terms mean, where the risks are, and what to push back on.</p></div>'
-             '<div class="step"><b>3</b><h4>Talk it through</h4><p>A call to walk through it, negotiate, and line up any specialists you need.</p></div></div>'
+             '<div class="step"><b>3</b><h4>Talk it through</h4><p>A call to walk through it, plan your next move, and line up any specialists you need.</p></div></div>'
              + f'<div class="ctarow" style="margin:30px 0 14px">{cta}<span>{html.escape(promo["contact"])}</span></div>'
              + f'<p class="fine">{html.escape(promo["disclaimer"])}</p>')
-    return simple_page("Counsel | Kasper Law × NIL SHEET", "Contracts, counsel, negotiation, strategy and career planning from Randall S. Kasper, Esq.", inner)
+    return simple_page("Counsel | Kasper Law × NIL SHEET", "Contract review, counsel, strategy and career planning from Randall S. Kasper, Esq.", inner)
 
 
 def simple_page(title, desc, inner, depth=0, script=""):
