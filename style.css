@@ -161,3 +161,22 @@ mark{background:var(--hot);color:#000;padding:0 2px}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.pills span{font:600 10.5px/1 "JetBrains Mono",monospace;color:var(--hot);border:1px solid rgba(198,255,0,.35);padding:6px 8px;border-radius:2px;text-transform:uppercase;letter-spacing:.5px}
 .side-desk .pills{margin:0 0 14px}
 .subf.heroform{align-items:stretch;height:56px}.subf.heroform input{height:54px;padding:0 16px}.subf.heroform .btn{height:54px;display:flex;align-items:center}
+/* v4: consistent 3-up tiles, counsel page */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px;margin-top:10px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.grid{grid-template-columns:1fr!important}}
+#archive{margin-top:10px}
+nav a.navcounsel{color:#000;background:var(--ink);padding:9px 11px;border-radius:3px}
+nav a.navcounsel:hover{background:#fff;color:#000}
+.counsel-head h1 em{font-style:normal;color:var(--hot)}
+.pills.big span{font-size:11px;padding:8px 10px;color:var(--ink);border-color:var(--line)}
+.ctarow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}.ctarow span{color:var(--mute);font:600 13px "JetBrains Mono",monospace}
+.svcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:4px}
+.svc h4{font:400 26px/1.1 Anton,sans-serif;text-transform:uppercase;margin:10px 0 8px}.svc p{color:#cfd6dd;margin:0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{border-top:2px solid var(--hot);padding:18px 4px}.step b{font:400 44px/1 Anton,sans-serif;color:var(--hot)}.step h4{font:700 18px Inter,sans-serif;margin:8px 0 6px}.step p{color:var(--mute);margin:0;font-size:15px}
+.fine{color:var(--mute);font:500 11px/1.6 "JetBrains Mono",monospace;max-width:900px}
+@media(max-width:860px){.svcgrid,.steps{grid-template-columns:1fr}nav a.navcounsel{padding:8px 9px}}
+
+.grid .card{padding:16px}.grid .thumb{margin:-16px -16px 14px}.grid .card h4{font-size:16.5px}

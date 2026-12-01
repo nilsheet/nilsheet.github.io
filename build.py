@@ -224,7 +224,7 @@ def topbar(depth):
     return (f'<header class="top"><div class="wrap"><a class="logo" href="{up}index.html">NIL<b>SHEET</b></a>'
             f'<nav><a class="pbyn" href="https://www.fanquake.com" target="_blank" rel="noopener">Powered by FanQuake ↗</a>'
             f'<a href="{up}index.html#charts">Charts</a><a class="keep" href="{up}search.html">Search</a>'
-            f'<a href="{up}index.html#archive">Archive</a><a href="{up}feed.xml">RSS</a>'
+            f'<a href="{up}index.html#archive">Archive</a><a class="keep navcounsel" href="{up}counsel.html">Counsel</a>'
             f'<a class="btn" href="#subscribe">Subscribe</a></nav></div></header>')
 
 
@@ -333,24 +333,14 @@ def card(i, depth, latest=False):
     thumb = f'<div class="thumb"><img loading="lazy" src="{cov}" alt=""></div>' if cov else ""
     tags = "".join(f"<span>{html.escape(t)}</span>" for t in i["cats"][:3])
     cls = "card latest-card" if latest else "card"
-    badge = '<span class="badge">Latest</span>' if latest else f'<span>{wd(i)} {html.escape(short_date(i))}</span>'
+    badge = '<span class="badge">Latest</span>' if latest else f'<span>{wd(i)} · {html.escape(short_date(i))}</span>'
     return (f'<a class="{cls}" data-slug="{i["slug"]}" data-t="{html.escape("|".join(i["cats"]))}" href="{up}issues/{i["slug"]}.html">{thumb}'
             f'<div class="d">{badge}<span class="num">{numstr(i)}</span></div>'
             f'<h4>{html.escape(i["hook"])}</h4><p>{html.escape(excerpt(i))}</p><div class="tags">{tags}</div></a>')
 
 
 def archive_grid(newest, depth):
-    out, month = [], None
-    for i in newest:
-        m = i["date"].strftime("%B %Y")
-        if m != month:
-            if month is not None:
-                out.append("</div>")
-            out.append(f'<h3 class="month">{m}</h3><div class="grid">')
-            month = m
-        out.append(card(i, depth, latest=(i is newest[0])))
-    out.append("</div>")
-    return "".join(out)
+    return '<div class="grid">' + "".join(card(i, depth, latest=(i is newest[0])) for i in newest) + "</div>"
 
 
 ARCH_JS = """
@@ -358,7 +348,6 @@ let idx={},cat='';const q=document.getElementById('q');
 fetch('search-index.json').then(r=>r.json()).then(j=>{for(const s of j){idx[s.s]=(idx[s.s]||'')+' '+(s.h+' '+s.t).toLowerCase()}});
 function run(){const s=q.value.trim().toLowerCase();let any=0;
 document.querySelectorAll('#arch .card').forEach(c=>{const t=idx[c.dataset.slug]||'';const ok=(!s||t.includes(s)||c.textContent.toLowerCase().includes(s))&&(!cat||c.dataset.t.split('|').includes(cat));c.style.display=ok?'':'none';if(ok)any=1});
-document.querySelectorAll('#arch .grid').forEach(g=>{const v=[...g.children].some(c=>c.style.display!=='none');g.style.display=v?'':'none';g.previousElementSibling.style.display=v?'':'none'});
 document.getElementById('none').style.display=any?'none':''}
 q.addEventListener('input',run);
 document.querySelectorAll('#archive .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#archive .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;run()});
@@ -468,13 +457,44 @@ def home_page(issues, newest, n_stories, promo):
             + f'<a class="btn" href="issues/{latest["slug"]}.html">Read issue</a></div>'
             + '<div class="r">' + (f'<a href="issues/{latest["slug"]}.html" class="lcover"><img src="{cov}" alt=""></a>' if cov else "")
             + f'<div class="kicker">In this issue</div><ol>{inthis}</ol></div></section>'
-            + '<div class="archwrap">'
+            + promo_block(promo, None)
             + '<section id="archive"><div class="kicker">The archive</div>'
             + '<div class="tools" style="margin-top:14px"><input id="q" placeholder="Search every issue — try “PCSA”, “Opendorse”, “Big Ten”, “high school”…"></div>'
             + f'<div class="tools">{chips}</div><a class="deepsearch" href="search.html">Search individual stories and sources by topic →</a>'
             + f'<div id="arch">{archive_grid(newest, 0)}</div><p id="none" style="display:none;color:var(--mute)">No issues match.</p></section>'
-            + f'<aside class="side">{promo_block(promo, latest, "side")}{charts_html(0, compact=True)}</aside></div>'
+            + charts_html(0)
             + subscribe_block() + '</div>' + footer_html(0) + mobile_bar() + f'<script>{ARCH_JS}</script></body></html>')
+
+
+SERVICES = [
+    ("Contracts", "Drafting and review of NIL, endorsement, sponsorship, licensing and revenue-share agreements, with a plain-English written opinion on the terms and the risks."),
+    ("Counsel", "A lawyer to call when decisions come up: new offers, renewals, conduct clauses, exclusivity, and exactly what a deal commits you to."),
+    ("Negotiation", "Push back on the terms that move money: payment timing, payout holds, termination rights, exclusivity and usage rights."),
+    ("Strategy", "A brand and deal plan built around your audience, your sport and the market, not just this year's offer."),
+    ("Career planning", "Look past the next deal: eligibility windows, transfer decisions, the jump to the pros, and life after the game."),
+    ("Expert network", "Need a financial advisor, CPA, agent, publicist or marketing team? Introductions to trusted specialists, so every part of your career is covered."),
+]
+
+
+def counsel_page(promo):
+    if not promo:
+        return None
+    cta = f'<a class="btn" href="{html.escape(promo["cta_url"])}">{html.escape(promo["cta"])} →</a>'
+    svc = "".join(f'<div class="svc"><div class="kicker">{n:02d}</div><h4>{html.escape(t)}</h4><p>{html.escape(d)}</p></div>'
+                  for n, (t, d) in enumerate(SERVICES, 1))
+    who = "".join(f"<span>{w}</span>" for w in ["Athletes &amp; families", "Creators &amp; influencers", "Brands &amp; sponsors", "Collectives &amp; programs"])
+    inner = (f'<section class="page-head counsel-head"><div class="kicker">{html.escape(promo.get("label", "Advertisement"))} · {html.escape(promo["kicker"])}</div>'
+             '<h1>Your career, covered from <em>every</em> angle.</h1>'
+             f'<p>{html.escape(promo["body"])}</p><div class="pills big">{who}</div>'
+             f'<div class="ctarow">{cta}<span>{html.escape(promo["contact"])}</span></div></section>'
+             f'<h3 class="month">What you get</h3><div class="svcgrid">{svc}</div>'
+             '<h3 class="month">How it works</h3><div class="steps">'
+             '<div class="step"><b>1</b><h4>Send the deal or the question</h4><p>Email the contract, the offer or what you are trying to figure out.</p></div>'
+             '<div class="step"><b>2</b><h4>Get a written opinion or a plan</h4><p>What the terms mean, where the risks are, and what to push back on.</p></div>'
+             '<div class="step"><b>3</b><h4>Talk it through</h4><p>A call to walk through it, negotiate, and line up any specialists you need.</p></div></div>'
+             + f'<div class="ctarow" style="margin:30px 0 14px">{cta}<span>{html.escape(promo["contact"])}</span></div>'
+             + f'<p class="fine">{html.escape(promo["disclaimer"])}</p>')
+    return simple_page("Counsel | Kasper Law × NIL SHEET", "Contracts, counsel, negotiation, strategy and career planning from Randall S. Kasper, Esq.", inner)
 
 
 def simple_page(title, desc, inner, depth=0, script=""):
@@ -809,6 +829,10 @@ def main():
            + archive_grid(newest, 0))
     with open(os.path.join(ROOT, "archive.html"), "w", encoding="utf-8") as f:
         f.write(simple_page("Archive | NIL SHEET", "Every NIL SHEET issue.", arc))
+    cp = counsel_page(promo)
+    if cp:
+        with open(os.path.join(ROOT, "counsel.html"), "w", encoding="utf-8") as f:
+            f.write(cp)
     build_feed(newest)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     build_docx(issues)
