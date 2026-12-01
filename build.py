@@ -235,14 +235,38 @@ def ticker(issues, depth):
     return f'<div class="ticker"><div class="run">{items}</div></div>'
 
 
+SUB_ONSUBMIT = ("window.open('', 'bdpop', 'width=520,height=640');var f=this;setTimeout(function(){f.innerHTML="
+                "'<div class=&quot;subok&quot;>Almost there. Check your inbox and click the confirm link.</div>'},400)")
+
+
+def sub_form(cls="subf", placeholder="you@school.edu", label="Subscribe", tag="website"):
+    return (f'<form class="{cls}" action="{BUTTONDOWN}" method="post" target="bdpop" onsubmit="{SUB_ONSUBMIT}">'
+            f'<input type="hidden" name="tag" value="{tag}"><input type="hidden" name="embed" value="1">'
+            f'<input type="email" name="email" required placeholder="{placeholder}" aria-label="Email address">'
+            f'<button class="btn" type="submit">{label}</button></form>')
+
+
 def subscribe_block():
-    return ('<section class="sub" id="subscribe"><div><div class="kicker">7 days a week · 7 AM ET</div><h3>Get it in your inbox</h3>'
+    return ('<section class="sub" id="subscribe"><div><div class="kicker">7 days a week · 7 AM ET · Free</div><h3>Get it in your inbox</h3>'
             '<p>The daily NIL brief: Congress, courts, deals, collectives, marketplaces. Five minutes, zero fluff.</p></div>'
-            f'<form class="subf" action="{BUTTONDOWN}" method="post" target="bdpop" '
-            "onsubmit=\"window.open('', 'bdpop', 'width=520,height=640');var f=this;setTimeout(function(){f.innerHTML='<div id=&quot;subok&quot;>Almost there. Check your inbox and click the confirm link.</div>'},400)\">"
-            '<input type="hidden" name="tag" value="website"><input type="hidden" name="embed" value="1">'
-            '<input type="email" name="email" required placeholder="you@school.edu" aria-label="Email address">'
-            '<button class="btn" type="submit">Subscribe</button></form></section>')
+            + sub_form() + '</section>')
+
+
+def sub_strip():
+    return ('<div class="substrip"><div><b>Get NIL SHEET at 7 AM.</b> <span>Free, daily, every story sourced.</span></div>'
+            + sub_form("subf mini", "Your email", "Subscribe", "issue-page") + '</div>')
+
+
+def sub_card():
+    return ('<div class="subcard"><div class="kicker">Free · Daily · 7 AM ET</div><b>Get NIL SHEET in your inbox</b>'
+            + sub_form("subf stack", "you@school.edu", "Subscribe", "sidebar") + '</div>')
+
+
+def mobile_bar():
+    return ('<div class="mbar" id="mbar"><span>Get the daily NIL brief</span><a class="btn" href="#subscribe">Subscribe</a>'
+            '<button aria-label="Close" onclick="this.parentNode.remove();try{sessionStorage.mb=1}catch(e){}">×</button></div>'
+            "<script>(function(){var b=document.getElementById('mbar');try{if(sessionStorage.mb){b.remove();return}}catch(e){}"
+            "addEventListener('scroll',function(){if(document.body.contains(b))b.classList.toggle('on',scrollY>700)},{passive:true})})()</script>")
 
 
 def load_promo():
@@ -253,15 +277,40 @@ def load_promo():
     return d if d.get("enabled") else None
 
 
-def promo_block(promo, hook=""):
+def promo_hook(promo, i=None):
+    hooks = promo.get("hooks") or [""]
+    n = i["num"] if i else 0
+    return hooks[n % len(hooks)]
+
+
+def promo_block(promo, i=None, variant="wide"):
     if not promo:
         return ""
-    lead = html.escape(hook or promo.get("daily_hook") or "")
-    return ('<section class="desk"><div>'
-            f'<div class="kicker">{html.escape(promo["kicker"])}</div><h3>{html.escape(promo["headline"])}</h3>'
-            + (f'<p><strong>{lead}</strong></p>' if lead else "")
-            + f'<p>{html.escape(promo["body"])}</p><small>{html.escape(promo["contact"])}<br>{html.escape(promo["disclaimer"])}</small></div>'
-            f'<a class="btn" href="{html.escape(promo["cta_url"])}">{html.escape(promo["cta"])}</a></section>')
+    hook = html.escape(promo_hook(promo, i))
+    cta = f'<a class="btn" href="{html.escape(promo["cta_url"])}">{html.escape(promo["cta"])} →</a>'
+    pills = "".join(f"<span>{html.escape(x)}</span>" for x in promo.get("services", []))
+    pills = f'<div class="pills">{pills}</div>' if pills else ""
+    if variant == "side":
+        return ('<aside class="desk side-desk"><div class="adl">' + html.escape(promo.get("label", "Advertisement")) + '</div>'
+                f'<div class="kicker">{html.escape(promo["kicker"])}</div><h3>{hook}</h3>'
+                f'<p>{html.escape(promo.get("short") or promo["body"])}</p>{pills}{cta}'
+                f'<small>{html.escape(promo["contact"])}</small></aside>')
+    return ('<aside class="desk"><div><div class="adl">' + html.escape(promo.get("label", "Advertisement")) + '</div>'
+            f'<div class="kicker">{html.escape(promo["kicker"])}</div><h3>{hook}</h3>'
+            f'<p>{html.escape(promo["body"])}</p>{pills}<small>{html.escape(promo["contact"])}<br>{html.escape(promo["disclaimer"])}</small></div>'
+            f'{cta}</aside>')
+
+
+def promo_email(promo, i):
+    if not promo:
+        return ""
+    return ('<table role="presentation" width="100%" style="border:2px solid #9ccc00;margin:22px 0;"><tr><td style="padding:16px 18px;font-family:Arial,Helvetica,sans-serif;">'
+            f'<p style="margin:0 0 4px;font-size:11px;color:#5b6170;">{html.escape(promo.get("label", "Advertisement"))} · {html.escape(promo["kicker"])}</p>'
+            f'<p style="margin:0 0 8px;font-size:18px;font-weight:bold;color:#14161c;">{html.escape(promo_hook(promo, i))}</p>'
+            f'<p style="margin:0 0 10px;font-size:14px;color:#333;">{html.escape(promo["body"])}</p>'
+            + (f'<p style="margin:0 0 10px;font-size:13px;color:#14161c;"><strong>{" · ".join(html.escape(x) for x in promo.get("services", []))}</strong></p>' if promo.get("services") else "") +
+            f'<p style="margin:0 0 8px;font-size:14px;"><a href="{html.escape(promo["cta_url"])}"><strong>{html.escape(promo["cta"])} →</strong></a> · {html.escape(promo["contact"])}</p>'
+            f'<p style="margin:0;font-size:11px;color:#5b6170;">{html.escape(promo["disclaimer"])}</p></td></tr></table>')
 
 
 def footer_html(depth):
@@ -366,6 +415,12 @@ def issue_body_html(i):
 def issue_page(i, prev_i, next_i, promo):
     depth = 1
     body, toc, nsec = issue_body_html(i)
+    if promo and nsec > 1:
+        k = body.find('<h2 class="sec" id="s2"')
+        body = body[:k] + promo_block(promo, i) + body[k:]
+        placed = True
+    else:
+        placed = False
     words = len(_plain(i["body"]).split())
     meta = (f'<span>{max(1, round(words / 230))} min read</span><span>{len(i.get("stories") or [])} items</span>'
             + (f'<span>{html.escape(" · ".join(i["cats"][:4]))}</span>' if i["cats"] else ""))
@@ -381,8 +436,9 @@ def issue_page(i, prev_i, next_i, promo):
             + f'<section class="issue-head"><div class="kicker">Issue {numstr(i)} · {wd(i)} · {html.escape(i["date"].strftime("%b"))} {i["date"].day}, {i["date"].year}</div>'
             + f'<h1>{html.escape(i["hook"])}</h1>' + (f'<p class="dek">{html.escape(i["dek"])}</p>' if i["dek"] else "")
             + f'<div class="meta">{meta}</div></section>' + cover
-            + (f'<div class="layout"><aside class="toc">{toc}</aside><article class="body">{body}</article></div>' if nsec else f'<div class="layout" style="grid-template-columns:minmax(0,860px)"><article class="body">{body}</article></div>')
-            + promo_block(promo) + pn + subscribe_block() + '</div>' + footer_html(depth)
+            + sub_strip()
+            + (f'<div class="layout"><aside class="toc">{toc}{sub_card()}</aside><article class="body">{body}</article></div>' if nsec else f'<div class="layout" style="grid-template-columns:minmax(0,860px)"><article class="body">{body}</article></div>')
+            + ("" if placed else promo_block(promo, i)) + pn + subscribe_block() + '</div>' + footer_html(depth) + mobile_bar()
             + "<script>addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})</script></body></html>")
 
 
@@ -400,7 +456,8 @@ def home_page(issues, newest, n_stories, promo):
             + f'<section class="hero"><div class="kicker">● Live since {first["date"].strftime("%b")}. {first["date"].day}, {first["date"].year} · Daily at 7 AM ET</div>'
             + '<h1>The NIL brief that<br>reads the <em>whole</em> article.</h1>'
             + '<p class="lede">Congress, courts, collectives, deals and the platforms fighting over athlete money. Every item sourced, every number pulled from the actual reporting. Built for ADs, agents, brands, and anyone who has to know.</p>'
-            + f'<a class="btn" href="#subscribe">Get the daily brief</a> &nbsp; <a class="lnk" href="issues/{latest["slug"]}.html">Read today\'s →</a>'
+            + '<div class="herosub">' + sub_form("subf heroform", "Your email address", "Get the daily brief", "hero")
+            + f'<a class="lnk" href="issues/{latest["slug"]}.html">or read today\'s {numstr(latest)} →</a></div>'
             + f'<div class="stats"><div class="stat"><div class="n">{latest["num"]}</div><div class="l">Issues</div></div>'
             + f'<div class="stat"><div class="n">{n_stories}</div><div class="l">Stories broken down</div></div>'
             + f'<div class="stat"><div class="n">{wtxt}</div><div class="l">Words of analysis</div></div>'
@@ -411,19 +468,18 @@ def home_page(issues, newest, n_stories, promo):
             + f'<a class="btn" href="issues/{latest["slug"]}.html">Read issue</a></div>'
             + '<div class="r">' + (f'<a href="issues/{latest["slug"]}.html" class="lcover"><img src="{cov}" alt=""></a>' if cov else "")
             + f'<div class="kicker">In this issue</div><ol>{inthis}</ol></div></section>'
-            + promo_block(promo)
             + '<div class="archwrap">'
             + '<section id="archive"><div class="kicker">The archive</div>'
             + '<div class="tools" style="margin-top:14px"><input id="q" placeholder="Search every issue — try “PCSA”, “Opendorse”, “Big Ten”, “high school”…"></div>'
             + f'<div class="tools">{chips}</div><a class="deepsearch" href="search.html">Search individual stories and sources by topic →</a>'
             + f'<div id="arch">{archive_grid(newest, 0)}</div><p id="none" style="display:none;color:var(--mute)">No issues match.</p></section>'
-            + f'<aside class="side">{charts_html(0, compact=True)}</aside></div>'
-            + subscribe_block() + '</div>' + footer_html(0) + f'<script>{ARCH_JS}</script></body></html>')
+            + f'<aside class="side">{promo_block(promo, latest, "side")}{charts_html(0, compact=True)}</aside></div>'
+            + subscribe_block() + '</div>' + footer_html(0) + mobile_bar() + f'<script>{ARCH_JS}</script></body></html>')
 
 
 def simple_page(title, desc, inner, depth=0, script=""):
     return (head_html(title, desc, depth) + topbar(depth) + '<div class="wrap">' + inner + subscribe_block() + '</div>'
-            + footer_html(depth) + (f"<script>{script}</script>" if script else "") + "</body></html>")
+            + footer_html(depth) + mobile_bar() + (f"<script>{script}</script>" if script else "") + "</body></html>")
 
 
 COVER_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -511,6 +567,13 @@ def email_html(i):
     for k, v in sty.items():
         content = content.replace(k, v)
     content = re.sub(r"<h([23]) id=\"[^\"]*\">", lambda m: sty[f"<h{m.group(1)}>"][:-1] + ">", content)
+    pe = promo_email(load_promo(), i)
+    if pe:
+        hs = [m.start() for m in re.finditer(r"<h3", content)]
+        if len(hs) > 1:
+            content = content[:hs[1]] + pe + content[hs[1]:]
+        else:
+            content += pe
     live = os.environ.get("NILSHEET_SITE_LIVE", "1") == "1"
     head = (f'NIL Sheet · Issue #{i["num"]} · {html.escape(nice_date(i))} · <a href="{url}">Read on the web</a> · '
             f'<a href="{SITE_URL}/archive.html">Full archive</a>') if live else f'NIL Sheet · Issue #{i["num"]} · {html.escape(nice_date(i))}'

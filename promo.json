@@ -1,11 +1,26 @@
 {
-  "enabled": false,
-  "kicker": "The Deal Desk",
-  "headline": "Have a lawyer read it before you sign.",
-  "body": "NIL, sponsorship, endorsement and revenue-share contracts reviewed by Randall S. Kasper, Esq., a member of The Florida Bar since 1992 whose practice has focused on contracts for 35 years. You get a written opinion on the terms, the risks and what to push back on.",
-  "cta": "Get a deal reviewed",
-  "cta_url": "mailto:rkasperlaw@gmail.com?subject=NIL%20Sheet%20deal%20review",
+  "enabled": true,
+  "label": "Advertisement",
+  "kicker": "Kasper Law · 360° Career Counsel",
+  "hooks": [
+    "Your deal is one piece. Who's running the rest of your career?",
+    "Signing an NIL deal? Have a lawyer in your corner first.",
+    "Revenue-share offers can change before you sign. Know what you're agreeing to.",
+    "Morals clauses, payout holds, exclusivity: the terms that cost athletes money.",
+    "Brands: know exactly what your athlete deal requires before you pay."
+  ],
+  "body": "Randall S. Kasper, Esq. advises athletes, creators and the brands behind them: contracts, legal counsel, deal negotiation, brand strategy and long-range career planning. Need a financial advisor, tax pro, agent or marketing team? He connects you with trusted specialists, so your whole career is covered, not just the next deal. Member of The Florida Bar since 1992; 35 years focused on contracts.",
+  "short": "Contracts, counsel, negotiation, strategy and career planning from Randall S. Kasper, Esq., plus introductions to the financial, tax and marketing specialists you need. A 360° approach to your career.",
+  "cta": "Talk to Randall",
+  "cta_url": "mailto:rkasperlaw@gmail.com?subject=NIL%20Sheet%20%E2%80%94%20consultation",
   "contact": "rkasperlaw@gmail.com · 904.710.3350",
-  "disclaimer": "Advertisement. Randall S. Kasper, Esq., Kasper Law, Port St. Joe, Florida. Contracts only; no litigation. NIL Sheet news coverage is not legal advice.",
-  "daily_hook": ""
+  "disclaimer": "Advertisement. Randall S. Kasper, Esq., Kasper Law, Port St. Joe, Florida. Member, The Florida Bar since 1992. Contracts only; no litigation. NIL SHEET news coverage is not legal advice.",
+  "services": [
+    "Contracts",
+    "Counsel",
+    "Negotiation",
+    "Strategy",
+    "Career planning",
+    "Expert network"
+  ]
 }
