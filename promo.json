@@ -22,5 +22,63 @@
     "Strategy",
     "Career planning",
     "Expert network"
-  ]
+  ],
+  "offers": [
+    {
+      "name": "Deal Check Call",
+      "price": "Free",
+      "unit": "15 min",
+      "desc": "Walk Randall through your situation. He runs a conflict check and tells you what it will take.",
+      "items": [
+        "Mon–Fri, 4–6 PM ET",
+        "No obligation"
+      ],
+      "cta": "Book a free call",
+      "url_key": "calendly_url"
+    },
+    {
+      "name": "Written Deal Opinion",
+      "price": "$349",
+      "unit": "flat fee",
+      "desc": "A written opinion on one NIL, sponsorship or endorsement agreement: what the terms mean, where the risks are and what to push back on.",
+      "items": [
+        "One agreement, up to ~15 pages",
+        "Delivered in 3 business days",
+        "One follow-up question"
+      ],
+      "cta": "Get a written opinion",
+      "url_key": "stripe_opinion_url",
+      "featured": true
+    },
+    {
+      "name": "Opinion + Strategy Call",
+      "price": "$599",
+      "unit": "flat fee",
+      "desc": "Everything in the Written Deal Opinion, plus a 45-minute call to plan your negotiation and next moves.",
+      "items": [
+        "Written opinion",
+        "45-minute strategy call",
+        "Negotiation game plan"
+      ],
+      "cta": "Get opinion + call",
+      "url_key": "stripe_opinion_call_url"
+    },
+    {
+      "name": "Negotiation & 360° Career Counsel",
+      "price": "Custom",
+      "unit": "quote or monthly retainer",
+      "desc": "Randall negotiates for you, plans your career and connects you with the financial, tax and marketing specialists you need.",
+      "items": [
+        "Deal negotiation",
+        "Career & brand strategy",
+        "Expert network"
+      ],
+      "cta": "Start with a free call",
+      "url_key": "calendly_url"
+    }
+  ],
+  "calendly_url": "https://calendly.com/rkasperlaw",
+  "stripe_opinion_url": "",
+  "stripe_opinion_call_url": "",
+  "offer_note": "Paid opinions start after a quick conflict check. If Randall can't take the matter, your fee is refunded in full."
 }

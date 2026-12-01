@@ -180,3 +180,17 @@ nav a.navcounsel:hover{background:#fff;color:#000}
 @media(max-width:860px){.svcgrid,.steps{grid-template-columns:1fr}nav a.navcounsel{padding:8px 9px}}
 
 .grid .card{padding:16px}.grid .thumb{margin:-16px -16px 14px}.grid .card h4{font-size:16.5px}
+.adcta{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}.adsub{font-size:11px}
+.side-desk .adcta{margin-top:4px}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.offer{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:22px 20px}
+.offer.featured{border-color:var(--hot);background:linear-gradient(180deg,#141a08,#0f1318);box-shadow:0 18px 50px -30px rgba(198,255,0,.5)}
+.offer .badge{position:absolute;top:-11px;left:18px}
+.offer h4{font:400 24px/1.05 Anton,sans-serif;text-transform:uppercase;margin:6px 0 10px}
+.offer .price{font:400 46px/1 Anton,sans-serif;color:var(--hot)}.offer .price span{display:block;font:600 11px "JetBrains Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+.offer p{color:#cfd6dd;font-size:14.5px;margin:14px 0 10px}
+.offer ul{list-style:none;padding:0;margin:0 0 18px;flex:1}.offer li{font-size:14px;color:var(--ink);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--line)}
+.offer li:before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--hot)}
+.offer .btn{text-align:center}
+@media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.offers{grid-template-columns:1fr}}

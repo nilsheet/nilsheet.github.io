@@ -287,7 +287,8 @@ def promo_block(promo, i=None, variant="wide"):
     if not promo:
         return ""
     hook = html.escape(promo_hook(promo, i))
-    cta = f'<a class="btn" href="{html.escape(promo["cta_url"])}">{html.escape(promo["cta"])} →</a>'
+    cta = ('<div class="adcta"><a class="btn" href="{UP}counsel.html#pricing">Opinions from $349 →</a>'
+           f'<a class="lnk adsub" href="{html.escape(offer_url(promo, "calendly_url"))}" target="_blank" rel="noopener">or book a free 15-min call</a></div>')
     pills = "".join(f"<span>{html.escape(x)}</span>" for x in promo.get("services", []))
     pills = f'<div class="pills">{pills}</div>' if pills else ""
     if variant == "side":
@@ -309,7 +310,7 @@ def promo_email(promo, i):
             f'<p style="margin:0 0 8px;font-size:18px;font-weight:bold;color:#14161c;">{html.escape(promo_hook(promo, i))}</p>'
             f'<p style="margin:0 0 10px;font-size:14px;color:#333;">{html.escape(promo["body"])}</p>'
             + (f'<p style="margin:0 0 10px;font-size:13px;color:#14161c;"><strong>{" · ".join(html.escape(x) for x in promo.get("services", []))}</strong></p>' if promo.get("services") else "") +
-            f'<p style="margin:0 0 8px;font-size:14px;"><a href="{html.escape(promo["cta_url"])}"><strong>{html.escape(promo["cta"])} →</strong></a> · {html.escape(promo["contact"])}</p>'
+            f'<p style="margin:0 0 8px;font-size:14px;"><a href="{SITE_URL}/counsel.html#pricing"><strong>Written opinions from $349 →</strong></a> · <a href="{html.escape(offer_url(promo, "calendly_url"))}">Book a free 15-min call</a> · {html.escape(promo["contact"])}</p>'
             f'<p style="margin:0;font-size:11px;color:#5b6170;">{html.escape(promo["disclaimer"])}</p></td></tr></table>')
 
 
@@ -428,7 +429,7 @@ def issue_page(i, prev_i, next_i, promo):
             + sub_strip()
             + (f'<div class="layout"><aside class="toc">{toc}{sub_card()}</aside><article class="body">{body}</article></div>' if nsec else f'<div class="layout" style="grid-template-columns:minmax(0,860px)"><article class="body">{body}</article></div>')
             + ("" if placed else promo_block(promo, i)) + pn + subscribe_block() + '</div>' + footer_html(depth) + mobile_bar()
-            + "<script>addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})</script></body></html>")
+            + "<script>addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})</script></body></html>").replace("{UP}", "../")
 
 
 def home_page(issues, newest, n_stories, promo):
@@ -463,7 +464,7 @@ def home_page(issues, newest, n_stories, promo):
             + f'<div class="tools">{chips}</div><a class="deepsearch" href="search.html">Search individual stories and sources by topic →</a>'
             + f'<div id="arch">{archive_grid(newest, 0)}</div><p id="none" style="display:none;color:var(--mute)">No issues match.</p></section>'
             + charts_html(0)
-            + subscribe_block() + '</div>' + footer_html(0) + mobile_bar() + f'<script>{ARCH_JS}</script></body></html>')
+            + subscribe_block() + '</div>' + footer_html(0) + mobile_bar() + f'<script>{ARCH_JS}</script></body></html>').replace("{UP}", "")
 
 
 SERVICES = [
@@ -474,6 +475,26 @@ SERVICES = [
     ("Career planning", "Look past the next deal: eligibility windows, transfer decisions, the jump to the pros, and life after the game."),
     ("Expert network", "Need a financial advisor, CPA, agent, publicist or marketing team? Introductions to trusted specialists, so every part of your career is covered."),
 ]
+
+
+def offer_url(promo, key):
+    u = promo.get(key) or ""
+    return u or promo["cta_url"]
+
+
+def offers_html(promo):
+    cards = []
+    for o in promo.get("offers", []):
+        items = "".join(f"<li>{html.escape(x)}</li>" for x in o["items"])
+        feat = " featured" if o.get("featured") else ""
+        badge = '<span class="badge">Most popular</span>' if o.get("featured") else ""
+        url = html.escape(offer_url(promo, o["url_key"]))
+        cards.append(f'<div class="offer{feat}">{badge}<h4>{html.escape(o["name"])}</h4>'
+                     f'<div class="price">{html.escape(o["price"])}<span>{html.escape(o["unit"])}</span></div>'
+                     f'<p>{html.escape(o["desc"])}</p><ul>{items}</ul>'
+                     f'<a class="btn" href="{url}" target="_blank" rel="noopener">{html.escape(o["cta"])} →</a></div>')
+    return ('<div class="offers">' + "".join(cards) + '</div>'
+            + (f'<p class="fine" style="margin-top:12px">{html.escape(promo.get("offer_note", ""))}</p>' if promo.get("offer_note") else ""))
 
 
 def counsel_page(promo):
@@ -487,6 +508,7 @@ def counsel_page(promo):
              '<h1>Your career, covered from <em>every</em> angle.</h1>'
              f'<p>{html.escape(promo["body"])}</p><div class="pills big">{who}</div>'
              f'<div class="ctarow">{cta}<span>{html.escape(promo["contact"])}</span></div></section>'
+             f'<h3 class="month" id="pricing">Pricing</h3>{offers_html(promo)}'
              f'<h3 class="month">What you get</h3><div class="svcgrid">{svc}</div>'
              '<h3 class="month">How it works</h3><div class="steps">'
              '<div class="step"><b>1</b><h4>Send the deal or the question</h4><p>Email the contract, the offer or what you are trying to figure out.</p></div>'
@@ -499,7 +521,7 @@ def counsel_page(promo):
 
 def simple_page(title, desc, inner, depth=0, script=""):
     return (head_html(title, desc, depth) + topbar(depth) + '<div class="wrap">' + inner + subscribe_block() + '</div>'
-            + footer_html(depth) + mobile_bar() + (f"<script>{script}</script>" if script else "") + "</body></html>")
+            + footer_html(depth) + mobile_bar() + (f"<script>{script}</script>" if script else "") + "</body></html>").replace("{UP}", "../" * depth)
 
 
 COVER_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -829,6 +851,15 @@ def main():
            + archive_grid(newest, 0))
     with open(os.path.join(ROOT, "archive.html"), "w", encoding="utf-8") as f:
         f.write(simple_page("Archive | NIL SHEET", "Every NIL SHEET issue.", arc))
+    if promo:
+        th = ('<section class="page-head"><div class="kicker">Kasper Law · Payment received</div><h1>Thank you. Now send the deal.</h1>'
+              '<p>Email the agreement (PDF or Word) to <a href="mailto:rkasperlaw@gmail.com?subject=Written%20Deal%20Opinion%20-%20contract">rkasperlaw@gmail.com</a> '
+              'with the name of the other party. Randall runs a quick conflict check first. If he can\'t take the matter, your fee is refunded in full. '
+              'Your written opinion arrives within 3 business days of receiving the agreement.</p>'
+              '<div class="ctarow"><a class="btn" href="mailto:rkasperlaw@gmail.com?subject=Written%20Deal%20Opinion%20-%20contract">Email the agreement →</a>'
+              '<span>rkasperlaw@gmail.com · 904.710.3350</span></div></section>')
+        with open(os.path.join(ROOT, "thanks.html"), "w", encoding="utf-8") as f:
+            f.write(simple_page("Thank you | Kasper Law", "Next steps for your written deal opinion.", th))
     cp = counsel_page(promo)
     if cp:
         with open(os.path.join(ROOT, "counsel.html"), "w", encoding="utf-8") as f:
