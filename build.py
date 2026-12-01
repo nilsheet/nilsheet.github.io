@@ -285,7 +285,7 @@ def card(i, depth, latest=False):
     tags = "".join(f"<span>{html.escape(t)}</span>" for t in i["cats"][:3])
     cls = "card latest-card" if latest else "card"
     badge = '<span class="badge">Latest</span>' if latest else f'<span>{wd(i)} {html.escape(short_date(i))}</span>'
-    return (f'<a class="{cls}" data-slug=""{i["slug"]}" data-t="{html.escape("|".join(i["cats"]))}" href="{up}issues/{i["slug"]}.html">{thumb}'
+    return (f'<a class="{cls}" data-slug="{i["slug"]}" data-t="{html.escape("|".join(i["cats"]))}" href="{up}issues/{i["slug"]}.html">{thumb}'
             f'<div class="d">{badge}<span class="num">{numstr(i)}</span></div>'
             f'<h4>{html.escape(i["hook"])}</h4><p>{html.escape(excerpt(i))}</p><div class="tags">{tags}</div></a>')
 
