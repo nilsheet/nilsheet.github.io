@@ -124,7 +124,7 @@ def short_date(i):
 # ---------------- Theme (NIL SHEET dark design) ----------------
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">')
-BUTTONDOWN = "https://buttondown.com/api/emails/embed-subscribe/nilsheet"
+BUTTONDOWN = "https://buttondown.com/api/emails/embed-subscribe/nilsheetdaily"
 
 ICONS = {
     "fire": "M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z",
