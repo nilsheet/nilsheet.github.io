@@ -113,3 +113,18 @@ mark{background:var(--hot);color:#000;padding:0 2px}
 #subok{color:var(--hot);font-weight:700}
 @media(max-width:560px){.cgrid{grid-template-columns:1fr}}
 @media(max-width:860px){nav a.pbyn{display:none}.latest{grid-template-columns:1fr}.latest .l{border-right:0;border-bottom:1px solid var(--line)}.layout{grid-template-columns:1fr}.toc{display:none}nav a:not(.btn):not(.keep){display:none}.sub form{margin-left:0}.desk{grid-template-columns:1fr}.sub input{min-width:0;flex:1}}
+/* v2: bigger latest, archive beside charts */
+.hero{padding:40px 0 28px}.hero h1{font-size:clamp(40px,6vw,84px)}.stats{margin-top:26px}
+.latest{margin:30px 0 34px;border-color:var(--hot);box-shadow:0 0 0 1px rgba(198,255,0,.15),0 20px 60px -30px rgba(198,255,0,.35)}
+.badge.big{font-size:13px;padding:8px 11px}
+.bignum{display:block;font:400 clamp(96px,13vw,176px)/.84 Anton,Impact,sans-serif;color:var(--hot);letter-spacing:1px;margin:18px 0 6px}
+.bignum:hover{text-decoration:none;filter:brightness(1.1)}
+.archwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:30px;align-items:start}
+.archwrap #archive h3.month:first-of-type{margin-top:22px}
+.side{border-left:1px solid var(--line);padding-left:26px}
+.side .cgrid{grid-template-columns:1fr;gap:14px}.side .chart{padding:18px}.side .chart h4{font-size:21px}.side .chart p{font-size:13px;margin-bottom:10px}
+.side h3.month{font-size:24px}
+.archwrap .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card.latest-card{border-color:var(--hot);background:linear-gradient(180deg,#141a08,#0f1318)}.card.latest-card:before{opacity:1}
+.card .d .badge{padding:4px 6px;font-size:10px}
+@media(max-width:1000px){.archwrap{grid-template-columns:1fr}.side{border-left:0;padding-left:0}}

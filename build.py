@@ -278,13 +278,15 @@ def cover_src(i, depth):
     return f'{up}covers/{i["cover"]}' if i.get("cover") else ""
 
 
-def card(i, depth):
+def card(i, depth, latest=False):
     up = "../" * depth
     cov = cover_src(i, depth)
     thumb = f'<div class="thumb"><img loading="lazy" src="{cov}" alt=""></div>' if cov else ""
     tags = "".join(f"<span>{html.escape(t)}</span>" for t in i["cats"][:3])
-    return (f'<a class="card" data-slug="{i["slug"]}" data-t="{html.escape("|".join(i["cats"]))}" href="{up}issues/{i["slug"]}.html">{thumb}'
-            f'<div class="d"><span>{wd(i)} {html.escape(short_date(i))}</span><span class="num">{numstr(i)}</span></div>'
+    cls = "card latest-card" if latest else "card"
+    badge = '<span class="badge">Latest</span>' if latest else f'<span>{wd(i)} {html.escape(short_date(i))}</span>'
+    return (f'<a class="{cls}" data-slug=""{i["slug"]}" data-t="{html.escape("|".join(i["cats"]))}" href="{up}issues/{i["slug"]}.html">{thumb}'
+            f'<div class="d">{badge}<span class="num">{numstr(i)}</span></div>'
             f'<h4>{html.escape(i["hook"])}</h4><p>{html.escape(excerpt(i))}</p><div class="tags">{tags}</div></a>')
 
 
@@ -297,7 +299,7 @@ def archive_grid(newest, depth):
                 out.append("</div>")
             out.append(f'<h3 class="month">{m}</h3><div class="grid">')
             month = m
-        out.append(card(i, depth))
+        out.append(card(i, depth, latest=(i is newest[0])))
     out.append("</div>")
     return "".join(out)
 
@@ -314,7 +316,7 @@ document.querySelectorAll('#archive .chip').forEach(b=>b.onclick=()=>{document.q
 """
 
 
-def charts_html(depth):
+def charts_html(depth, compact=False):
     p = os.path.join(ROOT, "charts.json")
     if not os.path.exists(p):
         return ""
@@ -322,21 +324,22 @@ def charts_html(depth):
     figs = []
     for c in json.load(open(p, encoding="utf-8")):
         mx = c.get("max") or max(r[1] for r in c["rows"])
+        W = 380.0 if compact else 560.0
         h = 30 + 64 * len(c["rows"])
         parts = []
         for k, (label, val, txt) in enumerate(c["rows"]):
             y = 44 + 64 * k
-            w = max(4.0, 560.0 * val / mx)
-            inside = w >= 520
-            tx = (470.0 if inside else w + 10)
+            w = max(4.0, W * val / mx)
+            inside = w >= W * 0.93
+            tx = (W - 90.0 if inside else w + 10)
             parts.append(f'<text x="0" y="{y - 10}" class="cl">{html.escape(label)}</text>'
-                         f'<rect x="0" y="{y}" width="560" height="22" fill="#151b22" rx="2"/>'
+                         f'<rect x="0" y="{y}" width="{W:.0f}" height="22" fill="#151b22" rx="2"/>'
                          f'<rect class="bar" x="0" y="{y}" width="{w:.1f}" height="22" fill="{c["color"]}" rx="2" style="animation-delay:{0.12 * k:.2f}s"/>'
                          f'<text x="{tx:.1f}" y="{y + 17}" class="cv" fill="{"#000" if inside else "#e9edf1"}">{html.escape(txt)}</text>')
         src = ", ".join(f'<a href="{up}issues/{s}.html">{html.escape(t)}</a>' for s, t in c.get("source", []))
         figs.append(f'<figure class="chart"><figcaption><div class="kicker">{icon("chart", 16)} Chart</div>'
                     f'<h4>{html.escape(c["title"])}</h4><p>{html.escape(c["desc"])}</p></figcaption>'
-                    f'<svg viewBox="0 0 600 {h}" width="100%" role="img" aria-label="{html.escape(c["title"])}">{"".join(parts)}</svg>'
+                    f'<svg viewBox="0 0 {W + 40:.0f} {h}" width="100%" role="img" aria-label="{html.escape(c["title"])}">{"".join(parts)}</svg>'
                     f'<div class="csrc">{html.escape(c.get("prefix", ""))} Source: {src} {html.escape(c.get("note", ""))}</div></figure>')
     return ('<section id="charts" class="charts"><div class="kicker">By the numbers</div>'
             f'<h3 class="month" style="margin-top:12px">The charts</h3><div class="cgrid">{"".join(figs)}</div></section>')
@@ -402,17 +405,19 @@ def home_page(issues, newest, n_stories, promo):
             + f'<div class="stat"><div class="n">{n_stories}</div><div class="l">Stories broken down</div></div>'
             + f'<div class="stat"><div class="n">{wtxt}</div><div class="l">Words of analysis</div></div>'
             + '<div class="stat"><div class="n">0</div><div class="l">Headline-only stubs</div></div></div></section>'
-            + f'<section class="latest"><div class="l"><span class="badge">Latest</span> <span class="kicker" style="margin-left:10px">{numstr(latest)} · {wd(latest)} · {latest["date"].strftime("%b")} {latest["date"].day}, {latest["date"].year}</span>'
+            + f'<section class="latest" id="latest"><div class="l"><span class="badge big">Latest issue</span> <span class="kicker" style="margin-left:10px">{wd(latest)} · {latest["date"].strftime("%b")} {latest["date"].day}, {latest["date"].year}</span>'
+            + f'<a class="bignum" href="issues/{latest["slug"]}.html">{numstr(latest)}</a>'
             + f'<h2><a href="issues/{latest["slug"]}.html">{html.escape(latest["hook"])}</a></h2><p style="color:var(--mute)">{html.escape(excerpt(latest, 260))}</p>'
             + f'<a class="btn" href="issues/{latest["slug"]}.html">Read issue</a></div>'
             + '<div class="r">' + (f'<a href="issues/{latest["slug"]}.html" class="lcover"><img src="{cov}" alt=""></a>' if cov else "")
             + f'<div class="kicker">In this issue</div><ol>{inthis}</ol></div></section>'
             + promo_block(promo)
-            + charts_html(0)
+            + '<div class="archwrap">'
             + '<section id="archive"><div class="kicker">The archive</div>'
             + '<div class="tools" style="margin-top:14px"><input id="q" placeholder="Search every issue — try “PCSA”, “Opendorse”, “Big Ten”, “high school”…"></div>'
             + f'<div class="tools">{chips}</div><a class="deepsearch" href="search.html">Search individual stories and sources by topic →</a>'
             + f'<div id="arch">{archive_grid(newest, 0)}</div><p id="none" style="display:none;color:var(--mute)">No issues match.</p></section>'
+            + f'<aside class="side">{charts_html(0, compact=True)}</aside></div>'
             + subscribe_block() + '</div>' + footer_html(0) + f'<script>{ARCH_JS}</script></body></html>')
 
 
