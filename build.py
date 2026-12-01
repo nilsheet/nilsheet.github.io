@@ -28,9 +28,8 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 # Issue numbers are permanent: #1 is the oldest issue ever sent (Hoot, Sept 13, 2026).
-# Issues #1-#5 (Sept 13-16) are not in the archive yet; MISSING_BEFORE_FIRST keeps numbering
-# true to the original run. If those five are added to content/, set this to 0.
-MISSING_BEFORE_FIRST = 5
+# All issues from #1 are in content/, so nothing is missing before the first file.
+MISSING_BEFORE_FIRST = 0
 SITE_URL = os.environ.get("NILSHEET_URL", "https://randyrockets33-star.github.io/nilsheet")
 
 
@@ -94,6 +93,25 @@ def load():
     return issues
 
 
+def hook_from_title(t):
+    h = t
+    h = re.sub(r"^(Today in NIL|Morning NIL|NIL AM|NIL Daily|NIL Brief)\s*(\([^)]*\))?\s*[-—:–]+\s*", "", h, flags=re.I)
+    h = re.sub(r"^(Sept?|Oct|Nov|Dec)\.? \d{1,2}( PM)?\s*(NIL)?\s*[-—:–]+\s*", "", h, flags=re.I)
+    h = re.sub(r"\s*[-—–]\s*NIL brief,\s*\w+\.? \d{1,2}$", "", h, flags=re.I)
+    h = re.sub(r"\s*[\[(](Sept?|Oct|Nov|Dec)\.? \d{1,2}[\])]$", "", h, flags=re.I)
+    h = re.sub(r"^(Sept?|Oct|Nov|Dec)\.? \d{1,2}( PM)?\s*[-—:–]+\s*", "", h, flags=re.I)
+    return h.strip() or t
+
+
+def enrich(i):
+    dek, nohead = split_issue(i["body"])
+    hook = hook_from_title(i["title"])
+    if dek and (dek.lower().startswith(hook.lower()[:25]) or len(dek) < 140):
+        hook, dek = (dek if len(dek) < 120 else hook), ("" if len(dek) < 140 else dek)
+    i["hook"], i["dek"], i["body_nohead"] = hook, dek, nohead
+    return i
+
+
 def nice_date(i):
     s = i["date"].strftime("%A, %B ") + str(i["date"].day) + i["date"].strftime(", %Y")
     return s + (" (PM)" if i["pm"] else "")
@@ -103,75 +121,377 @@ def short_date(i):
     return i["date"].strftime("%b ") + str(i["date"].day) + (" PM" if i["pm"] else "")
 
 
-CSS = """
-:root{--ink:#14161c;--muted:#5b6170;--line:#e3e5ea;--bg:#f6f7f9;--card:#fff;--accent:#e0442b;--navy:#101828}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif}
-a{color:#1d4ed8}
-header.top{background:var(--navy);color:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
-.brand{font:800 24px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.5px;color:#fff;text-decoration:none}
-.brand span{color:var(--accent)}
-.tag{font:12px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#aab1c2;text-transform:uppercase;letter-spacing:1.5px}
-nav.links a{font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#fff;text-decoration:none;margin-left:18px;opacity:.85}
-nav.links a:hover{opacity:1}
-.wrap{max-width:780px;margin:0 auto}
-main .wrap{padding:28px 20px 60px}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px 34px}
-.kicker{font:700 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin:0 0 6px}
-h1.title{font:800 30px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0 0 18px}
-article h2{font:700 20px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:24px 0 8px}
-article h3{font:700 18px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
-article li{margin:0 0 14px}
-article ul{padding-left:22px}
-.pager{display:flex;justify-content:space-between;gap:12px;margin:22px 0 0;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-.pager a{text-decoration:none}
-h2.section{font:800 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:38px 0 10px}
-ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
-ul.list li{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px}
-ul.list li:first-child{border-top:0}
-ul.list .n{flex:0 0 40px;font:800 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent)}
-ul.list .d{flex:0 0 74px;font:700 13px/1.9 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}
-ul.list a{text-decoration:none;color:var(--ink)}
-ul.list a:hover{color:#1d4ed8}
-.dl{display:inline-block;margin-top:14px;font:600 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-footer{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);text-align:center;padding:10px 20px 40px}
-@media(max-width:600px){article{padding:22px 18px}h1.title{font-size:24px}nav.links a{margin-left:12px}.tag{display:none}}
-"""
+# ---------------- Theme (NIL SHEET dark design) ----------------
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">')
+BUTTONDOWN = "https://buttondown.com/api/emails/embed-subscribe/nilsheet"
+
+ICONS = {
+    "fire": "M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z",
+    "gavel": "M14 4l6 6M11 7l6 6M12.5 5.5l-5 5M18.5 11.5l-5 5M10 13l-7 7M13 21h8",
+    "deal": "M3 12l4-4 4 3 3-3 4 4 3-1M7 8l-3 7 5 4 3-2 3 2 5-4-3-7",
+    "school": "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6",
+    "chart": "M3 21h18M6 17V11M11 17V6M16 17v-8M21 17v-4",
+    "shoe": "M3 16h18v3H3zM3 16l1-8 5 2 3-2 4 4 5 1v3",
+    "dot": "M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+}
 
 
-def page(title, body, depth=0):
+def icon(name, size=26):
+    return (f'<svg class="ico" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ICONS[name]}"/></svg>')
+
+
+def sec_icon(title):
+    t = title.lower()
+    if "top" in t: return "fire"
+    if "policy" in t or "legal" in t or "court" in t: return "gavel"
+    if "deal" in t: return "deal"
+    if "collective" in t or "rev" in t: return "school"
+    if "market" in t or "capital" in t or "intel" in t: return "chart"
+    if "women" in t or "olympic" in t: return "shoe"
+    return "dot"
+
+
+ARCH_CATS = [("PCSA / Congress", ["pcsa"]), ("Courts", ["legal"]), ("Deals", ["deals"]),
+             ("Rev-share / Cap", ["revshare", "csc"]), ("Collectives", ["collectives"]),
+             ("High school", ["highschool"]), ("Women's sports", ["women"]), ("Marketplaces", ["marketplaces"])]
+
+
+def issue_cats(story_list):
+    from collections import Counter
+    c = Counter()
+    for s in story_list:
+        for name, keys in ARCH_CATS:
+            if any(k in s["g"] for k in keys):
+                c[name] += 1
+    return [n for n, _ in c.most_common()]
+
+
+def wd(i):
+    return i["date"].strftime("%a")
+
+
+def numstr(i):
+    return f'#{i["num"]:03d}'
+
+
+def split_issue(body):
+    """Return (dek, body_without_header) from an issue body."""
+    lines = body.split("\n")
+    dek = ""
+    out = []
+    skipped_head = False
+    for ln in lines:
+        s = ln.strip()
+        if not skipped_head and re.match(r"^#{1,3}\s+(NIL Brief|Hoot NIL brief|Hoot NIL Brief)", s, re.I):
+            skipped_head = True
+            continue
+        if not dek and re.match(r"^\*[^*].*\*$", s) and len(out) < 3:
+            dek = _plain(s.strip("*"))
+            continue
+        out.append(ln)
+    return dek, "\n".join(out).strip()
+
+
+def excerpt(i, n=150):
+    st = i.get("stories") or []
+    if st:
+        t = st[0]["h"] + " — " + st[0]["t"]
+    else:
+        t = _plain(i["body"])
+    t = re.sub(r"\s+", " ", t)
+    return t[:n].rsplit(" ", 1)[0] + "…" if len(t) > n else t
+
+
+def head_html(title, desc, depth, og_image=None, url=None):
     up = "../" * depth
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="NIL Sheet: a daily brief on college NIL, policy, deals and the business of college sports. Powered by FanQuake.">
-<style>{CSS}{SEARCH_CSS}</style></head><body>
-<header class="top"><div class="wrap">
-<div><a class="brand" href="{up}index.html">NIL <span>SHEET</span></a><div class="tag">Daily NIL intel · powered by FanQuake</div></div>
-<nav class="links"><a href="{up}index.html">Latest</a><a href="{up}search.html">Search</a><a href="{up}archive.html">Archive</a></nav>
-</div></header>
-<main><div class="wrap">{body}</div></main>
-<footer>NIL Sheet · daily NIL brief · powered by FanQuake · sources linked in each story</footer>
-</body></html>
-"""
+    og = ""
+    if og_image:
+        og += f'<meta property="og:image" content="{og_image}"><meta name="twitter:image" content="{og_image}"><meta name="twitter:card" content="summary_large_image">'
+    if url:
+        og += f'<meta property="og:url" content="{url}">'
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">'
+            f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
+            f'<meta name="theme-color" content="#07090c">{og}'
+            f'<link rel="alternate" type="application/rss+xml" title="NIL SHEET" href="{up}feed.xml">'
+            f'{FONTS}<link rel="stylesheet" href="{up}style.css"></head><body>')
 
 
-def issue_article(i, depth):
-    content = pandoc(i["body"])
-    return (f'<article><p class="kicker">Issue #{i["num"]} · {html.escape(nice_date(i))}</p>'
-            f'<h1 class="title">{html.escape(i["title"])}</h1>{content}</article>')
-
-
-def list_items(issues, depth):
+def topbar(depth):
     up = "../" * depth
-    out = ['<ul class="list">']
-    for i in issues:
-        out.append(f'<li><span class="n">#{i["num"]}</span><span class="d">{html.escape(short_date(i))}</span>'
-                   f'<a href="{up}issues/{i["slug"]}.html">{html.escape(i["title"])}</a></li>')
-    out.append("</ul>")
+    return (f'<header class="top"><div class="wrap"><a class="logo" href="{up}index.html">NIL<b>SHEET</b></a>'
+            f'<nav><a class="pbyn" href="https://www.fanquake.com" target="_blank" rel="noopener">Powered by FanQuake ↗</a>'
+            f'<a href="{up}index.html#charts">Charts</a><a class="keep" href="{up}search.html">Search</a>'
+            f'<a href="{up}index.html#archive">Archive</a><a href="{up}feed.xml">RSS</a>'
+            f'<a class="btn" href="#subscribe">Subscribe</a></nav></div></header>')
+
+
+def ticker(issues, depth):
+    up = "../" * depth
+    items = "".join(f'<span><b>{html.escape(short_date(i))}</b><a href="{up}issues/{i["slug"]}.html">'
+                    f'{html.escape(i["hook"])}</a></span>' for i in issues[:14])
+    return f'<div class="ticker"><div class="run">{items}</div></div>'
+
+
+def subscribe_block():
+    return ('<section class="sub" id="subscribe"><div><div class="kicker">7 days a week · 7 AM ET</div><h3>Get it in your inbox</h3>'
+            '<p>The daily NIL brief: Congress, courts, deals, collectives, marketplaces. Five minutes, zero fluff.</p></div>'
+            f'<form class="subf" action="{BUTTONDOWN}" method="post" target="bdpop" '
+            "onsubmit=\"window.open('', 'bdpop', 'width=520,height=640');var f=this;setTimeout(function(){f.innerHTML='<div id=&quot;subok&quot;>Almost there. Check your inbox and click the confirm link.</div>'},400)\">"
+            '<input type="hidden" name="tag" value="website"><input type="hidden" name="embed" value="1">'
+            '<input type="email" name="email" required placeholder="you@school.edu" aria-label="Email address">'
+            '<button class="btn" type="submit">Subscribe</button></form></section>')
+
+
+def load_promo():
+    p = os.path.join(ROOT, "promo.json")
+    if not os.path.exists(p):
+        return None
+    d = json.load(open(p, encoding="utf-8"))
+    return d if d.get("enabled") else None
+
+
+def promo_block(promo, hook=""):
+    if not promo:
+        return ""
+    lead = html.escape(hook or promo.get("daily_hook") or "")
+    return ('<section class="desk"><div>'
+            f'<div class="kicker">{html.escape(promo["kicker"])}</div><h3>{html.escape(promo["headline"])}</h3>'
+            + (f'<p><strong>{lead}</strong></p>' if lead else "")
+            + f'<p>{html.escape(promo["body"])}</p><small>{html.escape(promo["contact"])}<br>{html.escape(promo["disclaimer"])}</small></div>'
+            f'<a class="btn" href="{html.escape(promo["cta_url"])}">{html.escape(promo["cta"])}</a></section>')
+
+
+def footer_html(depth):
+    up = "../" * depth
+    return ('<footer><div class="wrap"><a class="pby" href="https://www.fanquake.com" target="_blank" rel="noopener">Powered by <b>FanQuake</b> ↗</a><br>'
+            'NIL SHEET — Daily NIL intel. The meat, not the headlines.<br>'
+            f'Independent NIL news analysis. Every item links to its original reporting. Not legal advice. · '
+            f'<a href="{up}NIL_Brief_Archive.docx" style="color:var(--mute)">Download the archive (Word)</a> · '
+            f'<a href="{up}feed.xml" style="color:var(--mute)">RSS</a></div></footer>')
+
+
+def cover_src(i, depth):
+    up = "../" * depth
+    return f'{up}covers/{i["cover"]}' if i.get("cover") else ""
+
+
+def card(i, depth):
+    up = "../" * depth
+    cov = cover_src(i, depth)
+    thumb = f'<div class="thumb"><img loading="lazy" src="{cov}" alt=""></div>' if cov else ""
+    tags = "".join(f"<span>{html.escape(t)}</span>" for t in i["cats"][:3])
+    return (f'<a class="card" data-slug="{i["slug"]}" data-t="{html.escape("|".join(i["cats"]))}" href="{up}issues/{i["slug"]}.html">{thumb}'
+            f'<div class="d"><span>{wd(i)} {html.escape(short_date(i))}</span><span class="num">{numstr(i)}</span></div>'
+            f'<h4>{html.escape(i["hook"])}</h4><p>{html.escape(excerpt(i))}</p><div class="tags">{tags}</div></a>')
+
+
+def archive_grid(newest, depth):
+    out, month = [], None
+    for i in newest:
+        m = i["date"].strftime("%B %Y")
+        if m != month:
+            if month is not None:
+                out.append("</div>")
+            out.append(f'<h3 class="month">{m}</h3><div class="grid">')
+            month = m
+        out.append(card(i, depth))
+    out.append("</div>")
     return "".join(out)
+
+
+ARCH_JS = """
+let idx={},cat='';const q=document.getElementById('q');
+fetch('search-index.json').then(r=>r.json()).then(j=>{for(const s of j){idx[s.s]=(idx[s.s]||'')+' '+(s.h+' '+s.t).toLowerCase()}});
+function run(){const s=q.value.trim().toLowerCase();let any=0;
+document.querySelectorAll('#arch .card').forEach(c=>{const t=idx[c.dataset.slug]||'';const ok=(!s||t.includes(s)||c.textContent.toLowerCase().includes(s))&&(!cat||c.dataset.t.split('|').includes(cat));c.style.display=ok?'':'none';if(ok)any=1});
+document.querySelectorAll('#arch .grid').forEach(g=>{const v=[...g.children].some(c=>c.style.display!=='none');g.style.display=v?'':'none';g.previousElementSibling.style.display=v?'':'none'});
+document.getElementById('none').style.display=any?'none':''}
+q.addEventListener('input',run);
+document.querySelectorAll('#archive .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#archive .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;run()});
+"""
+
+
+def charts_html(depth):
+    p = os.path.join(ROOT, "charts.json")
+    if not os.path.exists(p):
+        return ""
+    up = "../" * depth
+    figs = []
+    for c in json.load(open(p, encoding="utf-8")):
+        mx = c.get("max") or max(r[1] for r in c["rows"])
+        h = 30 + 64 * len(c["rows"])
+        parts = []
+        for k, (label, val, txt) in enumerate(c["rows"]):
+            y = 44 + 64 * k
+            w = max(4.0, 560.0 * val / mx)
+            inside = w >= 520
+            tx = (470.0 if inside else w + 10)
+            parts.append(f'<text x="0" y="{y - 10}" class="cl">{html.escape(label)}</text>'
+                         f'<rect x="0" y="{y}" width="560" height="22" fill="#151b22" rx="2"/>'
+                         f'<rect class="bar" x="0" y="{y}" width="{w:.1f}" height="22" fill="{c["color"]}" rx="2" style="animation-delay:{0.12 * k:.2f}s"/>'
+                         f'<text x="{tx:.1f}" y="{y + 17}" class="cv" fill="{"#000" if inside else "#e9edf1"}">{html.escape(txt)}</text>')
+        src = ", ".join(f'<a href="{up}issues/{s}.html">{html.escape(t)}</a>' for s, t in c.get("source", []))
+        figs.append(f'<figure class="chart"><figcaption><div class="kicker">{icon("chart", 16)} Chart</div>'
+                    f'<h4>{html.escape(c["title"])}</h4><p>{html.escape(c["desc"])}</p></figcaption>'
+                    f'<svg viewBox="0 0 600 {h}" width="100%" role="img" aria-label="{html.escape(c["title"])}">{"".join(parts)}</svg>'
+                    f'<div class="csrc">{html.escape(c.get("prefix", ""))} Source: {src} {html.escape(c.get("note", ""))}</div></figure>')
+    return ('<section id="charts" class="charts"><div class="kicker">By the numbers</div>'
+            f'<h3 class="month" style="margin-top:12px">The charts</h3><div class="cgrid">{"".join(figs)}</div></section>')
+
+
+def issue_body_html(i):
+    """Pandoc HTML for the issue body, restyled into NIL SHEET sections + TOC."""
+    content = pandoc(i["body_nohead"])
+    toc, n = [], 0
+
+    def sec(m):
+        nonlocal n
+        n += 1
+        title = _plain(re.sub(r"<[^>]+>", "", m.group(2)))
+        title = re.sub(r"^[^A-Za-z0-9]+", "", title).strip()
+        ic = icon(sec_icon(title))
+        toc.append(f'<a href="#s{n}">{icon(sec_icon(title), 18)} {html.escape(title)}</a>')
+        return f'<h2 class="sec" id="s{n}"><span class="emo">{ic}</span>{html.escape(title)}</h2>'
+    content = re.sub(r"<h([23])[^>]*>(.*?)</h\1>", sec, content, flags=re.S)
+    content = content.replace("<a href=", '<a target="_blank" rel="noopener" href=')
+    return content, "".join(toc), n
+
+
+def issue_page(i, prev_i, next_i, promo):
+    depth = 1
+    body, toc, nsec = issue_body_html(i)
+    words = len(_plain(i["body"]).split())
+    meta = (f'<span>{max(1, round(words / 230))} min read</span><span>{len(i.get("stories") or [])} items</span>'
+            + (f'<span>{html.escape(" · ".join(i["cats"][:4]))}</span>' if i["cats"] else ""))
+    cov = cover_src(i, depth)
+    cover = f'<div class="cover"><img src="{cov}" alt="{html.escape(i["hook"])}"></div>' if cov else ""
+    pn = '<div class="pn">'
+    pn += (f'<a href="{prev_i["slug"]}.html"><small>← Older · {numstr(prev_i)} · {html.escape(short_date(prev_i))}</small>{html.escape(prev_i["hook"])}</a>' if prev_i else "<span></span>")
+    pn += (f'<a class="nx" href="{next_i["slug"]}.html"><small>Newer · {numstr(next_i)} · {html.escape(short_date(next_i))} →</small>{html.escape(next_i["hook"])}</a>' if next_i else "<span></span>")
+    pn += "</div>"
+    og = f'{SITE_URL}/covers/{i["cover"]}' if i.get("cover") else None
+    return (head_html(f'{numstr(i)} · {i["hook"]} | NIL SHEET', i["dek"] or excerpt(i, 200), depth, og, f'{SITE_URL}/issues/{i["slug"]}.html')
+            + '<div class="progress" id="pg"></div>' + topbar(depth) + '<div class="wrap">'
+            + f'<section class="issue-head"><div class="kicker">Issue {numstr(i)} · {wd(i)} · {html.escape(i["date"].strftime("%b"))} {i["date"].day}, {i["date"].year}</div>'
+            + f'<h1>{html.escape(i["hook"])}</h1>' + (f'<p class="dek">{html.escape(i["dek"])}</p>' if i["dek"] else "")
+            + f'<div class="meta">{meta}</div></section>' + cover
+            + (f'<div class="layout"><aside class="toc">{toc}</aside><article class="body">{body}</article></div>' if nsec else f'<div class="layout" style="grid-template-columns:minmax(0,860px)"><article class="body">{body}</article></div>')
+            + promo_block(promo) + pn + subscribe_block() + '</div>' + footer_html(depth)
+            + "<script>addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})</script></body></html>")
+
+
+def home_page(issues, newest, n_stories, promo):
+    latest = newest[0]
+    words = sum(len(_plain(i["body"]).split()) for i in issues)
+    wtxt = f"{round(words / 1000)}K" if words >= 1000 else str(words)
+    first = issues[0]
+    cov = cover_src(latest, 0)
+    inthis = "".join(f'<li>{html.escape(s["h"])}</li>' for s in (latest.get("stories") or [])[:5])
+    chips = '<button class="chip on" data-c="">All</button>' + "".join(f'<button class="chip" data-c="{html.escape(n)}">{html.escape(n)}</button>' for n, _ in ARCH_CATS)
+    og = f'{SITE_URL}/covers/{latest["cover"]}' if latest.get("cover") else None
+    return (head_html("NIL SHEET — Daily NIL intel", "Daily NIL intel. The meat, not the headlines.", 0, og, SITE_URL + "/")
+            + topbar(0) + ticker(newest, 0) + '<div class="wrap">'
+            + f'<section class="hero"><div class="kicker">● Live since {first["date"].strftime("%b")}. {first["date"].day}, {first["date"].year} · Daily at 7 AM ET</div>'
+            + '<h1>The NIL brief that<br>reads the <em>whole</em> article.</h1>'
+            + '<p class="lede">Congress, courts, collectives, deals and the platforms fighting over athlete money. Every item sourced, every number pulled from the actual reporting. Built for ADs, agents, brands, and anyone who has to know.</p>'
+            + f'<a class="btn" href="#subscribe">Get the daily brief</a> &nbsp; <a class="lnk" href="issues/{latest["slug"]}.html">Read today\'s →</a>'
+            + f'<div class="stats"><div class="stat"><div class="n">{latest["num"]}</div><div class="l">Issues</div></div>'
+            + f'<div class="stat"><div class="n">{n_stories}</div><div class="l">Stories broken down</div></div>'
+            + f'<div class="stat"><div class="n">{wtxt}</div><div class="l">Words of analysis</div></div>'
+            + '<div class="stat"><div class="n">0</div><div class="l">Headline-only stubs</div></div></div></section>'
+            + f'<section class="latest"><div class="l"><span class="badge">Latest</span> <span class="kicker" style="margin-left:10px">{numstr(latest)} · {wd(latest)} · {latest["date"].strftime("%b")} {latest["date"].day}, {latest["date"].year}</span>'
+            + f'<h2><a href="issues/{latest["slug"]}.html">{html.escape(latest["hook"])}</a></h2><p style="color:var(--mute)">{html.escape(excerpt(latest, 260))}</p>'
+            + f'<a class="btn" href="issues/{latest["slug"]}.html">Read issue</a></div>'
+            + '<div class="r">' + (f'<a href="issues/{latest["slug"]}.html" class="lcover"><img src="{cov}" alt=""></a>' if cov else "")
+            + f'<div class="kicker">In this issue</div><ol>{inthis}</ol></div></section>'
+            + promo_block(promo)
+            + charts_html(0)
+            + '<section id="archive"><div class="kicker">The archive</div>'
+            + '<div class="tools" style="margin-top:14px"><input id="q" placeholder="Search every issue — try “PCSA”, “Opendorse”, “Big Ten”, “high school”…"></div>'
+            + f'<div class="tools">{chips}</div><a class="deepsearch" href="search.html">Search individual stories and sources by topic →</a>'
+            + f'<div id="arch">{archive_grid(newest, 0)}</div><p id="none" style="display:none;color:var(--mute)">No issues match.</p></section>'
+            + subscribe_block() + '</div>' + footer_html(0) + f'<script>{ARCH_JS}</script></body></html>')
+
+
+def simple_page(title, desc, inner, depth=0, script=""):
+    return (head_html(title, desc, depth) + topbar(depth) + '<div class="wrap">' + inner + subscribe_block() + '</div>'
+            + footer_html(depth) + (f"<script>{script}</script>" if script else "") + "</body></html>")
+
+
+COVER_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#07090c;font-family:Inter,sans-serif;color:#e9edf1;position:relative}
+.seats{position:absolute;left:-300px;right:-300px;top:120px;height:900px;transform:perspective(700px) rotateX(58deg);transform-origin:top;
+background:repeating-linear-gradient(90deg,rgba(198,255,0,.0) 0 6px,rgba(198,255,0,.22) 6px 40px,rgba(198,255,0,.0) 40px 46px),
+repeating-linear-gradient(0deg,rgba(0,0,0,.95) 0 14px,rgba(0,0,0,0) 14px 40px);opacity:.55}
+.glow{position:absolute;inset:0;background:radial-gradient(700px 420px at 85% 0%,rgba(198,255,0,.28),transparent 60%),linear-gradient(90deg,rgba(7,9,12,.97) 0%,rgba(7,9,12,.75) 55%,rgba(7,9,12,.35) 100%)}
+.bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:#c6ff00}
+.top{position:absolute;left:60px;right:60px;top:44px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:400 40px/1 Anton;letter-spacing:2px}.logo b{color:#c6ff00;font-weight:400}
+.dt{font:600 20px/1 'Liberation Mono',monospace;color:#8a96a3;letter-spacing:2px;text-transform:uppercase}
+.num{position:absolute;left:56px;top:110px;font:400 200px/1 Anton;color:#c6ff00;letter-spacing:2px}
+.t{position:absolute;left:62px;right:80px;top:330px;font:800 52px/1.08 Inter;letter-spacing:-.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ft{position:absolute;left:62px;bottom:38px;font:600 17px/1 'Liberation Mono',monospace;color:#8a96a3;letter-spacing:2px;text-transform:uppercase}
+</style></head><body><div class="seats"></div><div class="glow"></div><div class="bar"></div>
+<div class="top"><div class="logo">NIL<b>SHEET</b></div><div class="dt">__DT__</div></div>
+<div class="num">__NUM__</div><div class="t">__TITLE__</div><div class="ft">__FT__</div></body></html>"""
+
+
+def chrome_bin():
+    for b in ("google-chrome", "chromium", "chromium-browser", "google-chrome-stable"):
+        for d in os.environ.get("PATH", "").split(os.pathsep):
+            p = os.path.join(d, b)
+            if os.path.exists(p):
+                return p
+    return None
+
+
+def build_covers(issues):
+    import hashlib
+    import tempfile
+    os.makedirs(os.path.join(ROOT, "covers"), exist_ok=True)
+    chrome = chrome_bin()
+    made = 0
+    for i in issues:
+        key = hashlib.sha1((i["hook"] + "|" + "|".join(i["cats"][:2]) + "|v1").encode()).hexdigest()[:10]
+        name = f'{i["slug"]}-{key}.png'
+        path = os.path.join(ROOT, "covers", name)
+        if not os.path.exists(path):
+            if not chrome:
+                old = [f for f in os.listdir(os.path.join(ROOT, "covers")) if f.startswith(i["slug"] + "-") and len(f) == len(name)]
+                i["cover"] = old[0] if old else None
+                continue
+            doc = (COVER_HTML.replace("__DT__", f'{numstr(i)} · {i["date"].strftime("%b")} {i["date"].day}, {i["date"].year}')
+                   .replace("__NUM__", numstr(i)).replace("__TITLE__", html.escape(i["hook"]))
+                   .replace("__FT__", html.escape(" · ".join(["Daily NIL intel"] + i["cats"][:2]))))
+            with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+                f.write(doc)
+                tmp = f.name
+            subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                            "--window-size=1200,630", f"--screenshot={path}", "file://" + tmp],
+                           capture_output=True, timeout=60)
+            os.unlink(tmp)
+            for f in os.listdir(os.path.join(ROOT, "covers")):  # drop stale covers for this issue
+                if f.startswith(i["slug"] + "-") and f != name and len(f) == len(name):
+                    os.remove(os.path.join(ROOT, "covers", f))
+            made += 1
+        i["cover"] = name if os.path.exists(path) else None
+    return made
+
+
+def build_feed(newest):
+    items = []
+    for i in newest[:30]:
+        url = f'{SITE_URL}/issues/{i["slug"]}.html'
+        pub = dt.datetime(i["date"].year, i["date"].month, i["date"].day, 12, 0).strftime("%a, %d %b %Y %H:%M:%S +0000")
+        items.append(f'<item><title>{html.escape(numstr(i) + " · " + i["hook"])}</title><link>{url}</link><guid>{url}</guid>'
+                     f'<pubDate>{pub}</pubDate><description>{html.escape(i["dek"] or excerpt(i, 300))}</description></item>')
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>NIL SHEET</title>'
+           f'<link>{SITE_URL}/</link><description>Daily NIL intel. The meat, not the headlines.</description>{"".join(items)}</channel></rss>')
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
 
 
 def email_html(i):
@@ -253,6 +573,7 @@ def _plain(md, drop_links=False):
     t = re.sub(r"[*_`]+", "", t)
     t = t.replace("\\\\", "")
     t = re.sub(r"\\(.)", r"\1", t)
+    t = t.replace("---", "—").replace(" -- ", " – ")
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -318,9 +639,9 @@ function render(){
     const frag = '#:~:text=' + encodeURIComponent(r.h.split(/\s+/).slice(0,6).join(' '));
     const src = r.l.length ? '<div class="src">Sources: ' + r.l.map(l=>'<a href="'+esc(l[1])+'" rel="noopener" target="_blank">'+esc(l[0])+'</a>').join(' · ') + '</div>' : '';
     const tags = r.g.map(g => '<button class="tag2" data-t="'+g+'">'+esc(TOPICS.find(t=>t[0]===g)[1])+'</button>').join('');
-    return '<div class="res"><div class="meta">Issue #'+r.n+' · '+esc(r.d)+(r.sec?' · '+esc(r.sec):'')+'</div>'
+    return '<div class="res"><div class="meta2">Issue #'+r.n+' · '+esc(r.d)+(r.sec?' · '+esc(r.sec):'')+'</div>'
       + '<a class="hd" href="issues/'+r.s+'.html'+frag+'">'+hl(r.h, terms)+'</a>'
-      + '<p>'+hl(snippet(r.t, terms), terms)+'</p>'+src+'<div class="tags">'+tags+'</div></div>';
+      + '<p>'+hl(snippet(r.t, terms), terms)+'</p>'+src+'<div class="rtags">'+tags+'</div></div>';
   }).join('') || '<p class="none">Nothing found. Try fewer words or another topic.</p>';
   $('#more').style.display = res.length > shown ? 'inline-block' : 'none';
 }
@@ -363,18 +684,17 @@ mark{background:#ffe08a;padding:0 1px}
 def build_search(issues):
     idx = []
     for i in issues:
-        idx.extend(stories(i))
+        idx.extend(i["stories"])
     with open(os.path.join(ROOT, "search-index.json"), "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
     js = SEARCH_JS.replace("__TOPICS__", json.dumps([[k, n] for k, n, _ in TOPICS]))
-    body = ('<h1 class="title">Search</h1>'
-            f'<p>Search {len(idx)} stories across every issue, or pick a topic. Each result links to its issue and lists its sources.</p>'
-            '<div class="searchbar"><input id="q" type="search" placeholder="Search: LSU, Opendorse, buyout, Big Ten cap…" autocomplete="off"></div>'
-            '<div id="chips"></div><div id="count">Loading…</div><div id="results"></div>'
-            '<button id="more" style="display:none">Show more</button>'
-            f'<script>{js}</script>')
+    inner = ('<section class="page-head"><div class="kicker">Search</div><h1>Every story. Every source.</h1>'
+             f'<p>Search {len(idx)} stories across every issue, or pick a topic. Each result links to its issue and lists its sources.</p></section>'
+             '<div class="tools"><input id="q" type="search" placeholder="Search: LSU, Opendorse, buyout, Big Ten cap…" autocomplete="off"></div>'
+             '<div class="tools" id="chips"></div><div id="count">Loading…</div><div id="results"></div>'
+             '<button id="more" class="btn" style="display:none">Show more</button>')
     with open(os.path.join(ROOT, "search.html"), "w", encoding="utf-8") as f:
-        f.write(page("Search | NIL Sheet", body))
+        f.write(simple_page("Search | NIL SHEET", "Search every NIL SHEET story by topic or keyword.", inner, 0, js))
     return len(idx)
 
 
@@ -397,36 +717,35 @@ def main():
     issues = load()
     if not issues:
         sys.exit("no issues")
+    promo = load_promo()
+    for i in issues:
+        enrich(i)
+        i["stories"] = stories(i)
+        i["cats"] = issue_cats(i["stories"])
+    made = build_covers(issues)
     newest = list(reversed(issues))
     os.makedirs(os.path.join(ROOT, "issues"), exist_ok=True)
-    for idx, i in enumerate(issues):
-        prev_i = issues[idx - 1] if idx > 0 else None
-        next_i = issues[idx + 1] if idx + 1 < len(issues) else None
-        pager = '<div class="pager">'
-        pager += (f'<a href="{prev_i["slug"]}.html">&larr; #{prev_i["num"]} · {html.escape(short_date(prev_i))}</a>' if prev_i else "<span></span>")
-        pager += '<a href="../archive.html">All issues</a>'
-        pager += (f'<a href="{next_i["slug"]}.html">#{next_i["num"]} · {html.escape(short_date(next_i))} &rarr;</a>' if next_i else "<span></span>")
-        pager += "</div>"
+    import shutil
+    shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(ROOT, "style.css"))
+    for k, i in enumerate(issues):
+        prev_i = issues[k - 1] if k > 0 else None
+        next_i = issues[k + 1] if k + 1 < len(issues) else None
         with open(os.path.join(ROOT, "issues", f'{i["slug"]}.html'), "w", encoding="utf-8") as f:
-            f.write(page(f'{i["title"]} | NIL Sheet', issue_article(i, 1) + pager, depth=1))
-    latest = newest[0]
-    idx_body = ('<form class="homesearch" action="search.html"><input name="q" type="search" placeholder="Search every issue…"><button>Search</button></form>'
-                + issue_article(latest, 0)
-                + '<h2 class="section">Recent issues</h2>' + list_items(newest[1:15], 0)
-                + '<a class="dl" href="archive.html">See all ' + str(len(issues)) + ' issues &rarr;</a>')
+            f.write(issue_page(i, prev_i, next_i, promo))
+    n_stories = build_search(issues)
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(page("NIL Sheet | Daily NIL brief", idx_body))
-    arc = ('<h1 class="title">Archive</h1>'
-           f'<p>Every NIL Sheet issue, newest first: #{issues[0]["num"]} through #{issues[-1]["num"]}.</p>'
-           '<a class="dl" href="NIL_Brief_Archive.docx">Download the full archive (Word)</a>'
-           '<h2 class="section">All issues</h2>' + list_items(newest, 0))
+        f.write(home_page(issues, newest, n_stories, promo))
+    arc = ('<section class="page-head"><div class="kicker">The archive</div><h1>Every issue</h1>'
+           f'<p>{numstr(issues[0])} through {numstr(newest[0])}, newest first. '
+           '<a href="NIL_Brief_Archive.docx">Download the full archive (Word)</a> · <a href="search.html">Search stories by topic</a></p></section>'
+           + archive_grid(newest, 0))
     with open(os.path.join(ROOT, "archive.html"), "w", encoding="utf-8") as f:
-        f.write(page("Archive | NIL Sheet", arc))
+        f.write(simple_page("Archive | NIL SHEET", "Every NIL SHEET issue.", arc))
+    build_feed(newest)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     build_docx(issues)
-    n_stories = build_search(issues)
-    print(f"{n_stories} stories indexed")
-    print(f"built {len(issues)} issues; latest {latest['slug']}")
+    print(f"{made} covers rendered; {n_stories} stories indexed")
+    print(f"built {len(issues)} issues; latest {newest[0]['slug']} ({numstr(newest[0])})")
 
 
 if __name__ == "__main__":
