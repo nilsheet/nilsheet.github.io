@@ -30,7 +30,7 @@ CONTENT = os.path.join(ROOT, "content")
 # Issue numbers are permanent: #1 is the oldest issue ever sent (Hoot, Sept 13, 2026).
 # All issues from #1 are in content/, so nothing is missing before the first file.
 MISSING_BEFORE_FIRST = 0
-SITE_URL = os.environ.get("NILSHEET_URL", "https://randyrockets33-star.github.io/nilsheet")
+SITE_URL = os.environ.get("NILSHEET_URL", "https://nilsheet.github.io")
 
 
 # ---- Public-safety filter: the FanQuake Angle (and other internal notes) never go on the site ----
