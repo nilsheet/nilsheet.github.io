@@ -64,13 +64,13 @@
       "url_key": "stripe_opinion_call_url"
     },
     {
-      "name": "Negotiation & 360° Career Counsel",
+      "name": "360° Career Counsel",
       "price": "Custom",
       "unit": "quote or monthly retainer",
-      "desc": "Randall negotiates for you, plans your career and connects you with the financial, tax and marketing specialists you need.",
+      "desc": "A lawyer in your corner year-round: contract review as offers come in, counsel when decisions come up, career and brand strategy, and introductions to the financial, tax and marketing specialists you need.",
       "items": [
-        "Deal negotiation",
-        "Career & brand strategy",
+        "Ongoing contract review",
+        "Counsel & career strategy",
         "Expert network"
       ],
       "cta": "Start with a free call",
