@@ -476,6 +476,15 @@ SERVICES = [
     ("Expert network", "Need a financial advisor, CPA, agent, publicist or marketing team? Introductions to trusted specialists, so every part of your career is covered."),
 ]
 
+WHO = [
+    ("Athletes & families", "A lawyer to read the deal before you sign: revenue-share offers, NIL agreements, endorsement and licensing contracts. Flat-fee opinions, plain English."),
+    ("Collectives", "Template agreements, deal-by-deal review and help keeping your contracts in line with NIL Go and College Sports Commission rules. Monthly retainer available."),
+    ("Coaches", "Review of employment contracts, buyouts, and the NIL and roster-money terms that now sit inside them."),
+    ("Brands & sponsors", "Athlete deal templates and review, so you know exactly what you are paying for and what the athlete must deliver."),
+    ("Schools & programs", "Outside contract counsel for athletic departments without in-house NIL counsel: revenue-share agreements, policies and vendor contracts."),
+    ("Agents & advisors", "Need a contracts lawyer for your clients? Referrals welcome, and Randall refers out what he does not handle."),
+]
+
 
 def offer_url(promo, key):
     u = promo.get(key) or ""
@@ -501,6 +510,7 @@ def counsel_page(promo):
     if not promo:
         return None
     cta = f'<a class="btn" href="{html.escape(promo["cta_url"])}">{html.escape(promo["cta"])} →</a>'
+    whohtml = "".join(f'<div class="svc"><h4>{html.escape(t)}</h4><p>{html.escape(d)}</p></div>' for t, d in WHO)
     svc = "".join(f'<div class="svc"><div class="kicker">{n:02d}</div><h4>{html.escape(t)}</h4><p>{html.escape(d)}</p></div>'
                   for n, (t, d) in enumerate(SERVICES, 1))
     who = "".join(f"<span>{w}</span>" for w in ["Athletes &amp; families", "Creators &amp; influencers", "Brands &amp; sponsors", "Collectives &amp; programs"])
@@ -509,6 +519,8 @@ def counsel_page(promo):
              f'<p>{html.escape(promo["body"])}</p><div class="pills big">{who}</div>'
              f'<div class="ctarow">{cta}<span>{html.escape(promo["contact"])}</span></div></section>'
              f'<h3 class="month" id="pricing">Pricing</h3>{offers_html(promo)}'
+             f'<h3 class="month" id="who">Who I work with</h3><div class="svcgrid">{whohtml}</div>'
+             '<p class="fine" style="margin:10px 0 0">Kasper Law represents one side of any deal and runs a conflict check before taking on a matter.</p>'
              f'<h3 class="month">What you get</h3><div class="svcgrid">{svc}</div>'
              '<h3 class="month">How it works</h3><div class="steps">'
              '<div class="step"><b>1</b><h4>Send the deal or the question</h4><p>Email the contract, the offer or what you are trying to figure out.</p></div>'
