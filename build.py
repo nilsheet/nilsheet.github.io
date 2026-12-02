@@ -50,13 +50,17 @@ def strip(text):
                 continue
         out.append(ln)
     t = '\n'.join(out)
+    # Public edition is neutral industry news: the marketplace section is just "Marketplace"
+    # ("Competitor Intel" is FQ-edition only), and no sentence calls anyone a competitor.
+    t = re.sub(r'(?mi)^(#{1,6}\s*)(?:\U0001f4ca\s*)?marketplace\s*/\s*competitor intel\s*$', '\\1\U0001f4ca Marketplace', t)
+    t = re.sub(r'(?i)marketplace\s*/\s*competitor intel', 'Marketplace', t)
     # flattened issues: inline "🎯 FanQuake Angle ..." to end of paragraph
     t = re.sub(r'(\\U0001f3af|🎯)\s*FanQuake Angle.*?(?=\n\s*\n|$)', '', t, flags=re.S|re.I)
-    # drop remaining sentences mentioning FanQuake
+    # drop remaining sentences mentioning FanQuake or competitors
     def fix_para(p):
-        if not re.search(r'fanquake|\bTom\b(?:\'s)? (?:is|locks|branding)|Tom\'s branding|\bRandy\b(?! Levine)', p, re.I): return p
+        if not re.search(r'fanquake|\bcompetitors?\b|\bTom\b(?:\'s)? (?:is|locks|branding)|Tom\'s branding|\bRandy\b(?! Levine)', p, re.I): return p
         parts = re.split(r'(?<=[.!?])\s+(?=[A-Z"\*\(])', p)
-        keep = [s for s in parts if not re.search(r'fanquake|\bTom\b(?:\'s)? (?:is|locks|branding)|Tom\'s branding|\bRandy\b(?! Levine)', s, re.I)]
+        keep = [s for s in parts if not re.search(r'fanquake|\bcompetitors?\b|\bTom\b(?:\'s)? (?:is|locks|branding)|Tom\'s branding|\bRandy\b(?! Levine)', s, re.I)]
         return ' '.join(keep)
     t = '\n'.join(fix_para(l) for l in t.split('\n'))
     t = re.sub(r'(?m)^\s*(\*\*)?Inbox:.*$', '', t)
@@ -670,7 +674,7 @@ TOPICS = [
     ("deals", "Brand deals", r"\bdeal with\b|signs? .*NIL deal|endorse|sponsor|\bpartnership\b|brand"),
     ("women", "Women's & Olympic sports", r"women|Olympic|volleyball|softball|gymnast|\bWNBA\b|soccer"),
     ("highschool", "High school NIL", r"high school|\bHS\b|prep (?:NIL|athletes)"),
-    ("marketplaces", "NIL marketplaces & competitors", r"Opendorse|INFLCR|Teamworks|\bMOGL\b|RallyFuel|\bOn3\b|marketplace|Agentiq|StreamU|Athletes\.org"),
+    ("marketplaces", "NIL marketplaces", r"Opendorse|INFLCR|Teamworks|\bMOGL\b|RallyFuel|\bOn3\b|marketplace|Agentiq|StreamU|Athletes\.org"),
     ("capital", "Private equity & investors", r"private equity|\bPE\b|RedBird|Otro|investor|\bVC\b|venture|super league|capital"),
     ("media", "Media rights & sponsorships", r"media[- ]rights|Learfield|Playfly|\bpatch\b|naming rights|TV deal|broadcast"),
     ("labor", "Agents, unions & employment", r"\bagents?\b|union|collective bargaining|\bCBA\b|employee"),
