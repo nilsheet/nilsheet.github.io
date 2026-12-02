@@ -224,7 +224,7 @@ def topbar(depth):
     return (f'<header class="top"><div class="wrap"><a class="logo" href="{up}index.html">NIL<b>SHEET</b></a>'
             f'<nav><a class="pbyn" href="https://www.fanquake.com" target="_blank" rel="noopener">Powered by FanQuake ↗</a>'
             f'<a href="{up}index.html#charts">Charts</a><a class="keep" href="{up}search.html">Search</a>'
-            f'<a href="{up}index.html#archive">Archive</a><a class="keep navcounsel" href="{up}counsel.html">Counsel</a>'
+            f'<a href="{up}index.html#archive">Archive</a>' + (f'<a class="keep navcounsel" href="{up}counsel.html">Counsel</a>' if load_promo() else '') +
             f'<a class="btn" href="#subscribe">Subscribe</a></nav></div></header>')
 
 
@@ -876,6 +876,8 @@ def main():
     if cp:
         with open(os.path.join(ROOT, "counsel.html"), "w", encoding="utf-8") as f:
             f.write(cp)
+    elif os.path.exists(os.path.join(ROOT, "counsel.html")):
+        os.remove(os.path.join(ROOT, "counsel.html"))  # Kasper Law sales turned off
     build_feed(newest)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     build_docx(issues)
