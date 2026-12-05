@@ -127,7 +127,7 @@ def short_date(i):
 
 # ---------------- Theme (NIL SHEET dark design) ----------------
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
 BUTTONDOWN = "https://buttondown.com/api/emails/embed-subscribe/nilsheetdaily"
 
 ICONS = {
@@ -218,15 +218,29 @@ def head_html(title, desc, depth, og_image=None, url=None):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">'
             f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
-            f'<meta name="theme-color" content="#07090c">{og}'
+            f'<meta name="theme-color" content="#000000">{og}'
             f'<link rel="alternate" type="application/rss+xml" title="NIL SHEET" href="{up}feed.xml">'
             f'{FONTS}<link rel="stylesheet" href="{up}style.css"></head><body>')
+
+
+def fq_mark(up):
+    try:
+        b = json.load(open(os.path.join(ROOT, "brand.json")))
+    except Exception:
+        b = {"fanquake_mark": True, "fanquake_link": False}
+    if not b.get("fanquake_mark", True):
+        return ""
+    inner = f'<span>In partnership with</span><img src="{up}assets/fq-logo-silver.png" alt="FanQuake">'
+    if b.get("fanquake_link"):
+        return f'<a class="fqp" href="{b.get("fanquake_url","https://www.fanquake.com")}" target="_blank" rel="noopener">{inner}</a>'
+    return f'<span class="fqp">{inner}</span>'
 
 
 def topbar(depth):
     up = "../" * depth
     return (f'<header class="top"><div class="wrap"><a class="logo" href="{up}index.html">NIL<b>SHEET</b></a>'
-            f'<nav><a class="pbyn" href="https://www.fanquake.com" target="_blank" rel="noopener">Powered by FanQuake ↗</a>'
+            + fq_mark(up) +
+            f'<nav>'
             f'<a href="{up}index.html#charts">Charts</a><a class="keep" href="{up}search.html">Search</a>'
             f'<a href="{up}index.html#archive">Archive</a>' + (f'<a class="keep navcounsel" href="{up}counsel.html">Counsel</a>' if load_promo() else '') +
             f'<a class="btn" href="#subscribe">Subscribe</a></nav></div></header>')
@@ -320,7 +334,7 @@ def promo_email(promo, i):
 
 def footer_html(depth):
     up = "../" * depth
-    return ('<footer><div class="wrap"><a class="pby" href="https://www.fanquake.com" target="_blank" rel="noopener">Powered by <b>FanQuake</b> ↗</a><br>'
+    return ('<footer><div class="wrap">' + fq_mark(up) + '<br><br>'
             'NIL SHEET — Daily NIL intel. The meat, not the headlines.<br>'
             f'Independent NIL news analysis. Every item links to its original reporting. Not legal advice. · '
             f'<a href="{up}NIL_Brief_Archive.docx" style="color:var(--mute)">Download the archive (Word)</a> · '
@@ -541,20 +555,21 @@ def simple_page(title, desc, inner, depth=0, script=""):
 
 
 COVER_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#07090c;font-family:Inter,sans-serif;color:#e9edf1;position:relative}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#fff;position:relative}
 .seats{position:absolute;left:-300px;right:-300px;top:120px;height:900px;transform:perspective(700px) rotateX(58deg);transform-origin:top;
-background:repeating-linear-gradient(90deg,rgba(198,255,0,.0) 0 6px,rgba(198,255,0,.22) 6px 40px,rgba(198,255,0,.0) 40px 46px),
+background:repeating-linear-gradient(90deg,rgba(0,155,255,.0) 0 6px,rgba(0,155,255,.22) 6px 40px,rgba(0,155,255,.0) 40px 46px),
 repeating-linear-gradient(0deg,rgba(0,0,0,.95) 0 14px,rgba(0,0,0,0) 14px 40px);opacity:.55}
-.glow{position:absolute;inset:0;background:radial-gradient(700px 420px at 85% 0%,rgba(198,255,0,.28),transparent 60%),linear-gradient(90deg,rgba(7,9,12,.97) 0%,rgba(7,9,12,.75) 55%,rgba(7,9,12,.35) 100%)}
-.bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:#c6ff00}
+.glow{position:absolute;inset:0;background:radial-gradient(700px 420px at 85% 0%,rgba(0,155,255,.28),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 100%)}
+.bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:#009BFF}
 .top{position:absolute;left:60px;right:60px;top:44px;display:flex;justify-content:space-between;align-items:center}
-.logo{font:400 40px/1 Anton;letter-spacing:2px}.logo b{color:#c6ff00;font-weight:400}
-.dt{font:600 20px/1 'Liberation Mono',monospace;color:#8a96a3;letter-spacing:2px;text-transform:uppercase}
-.num{position:absolute;left:56px;top:110px;font:400 200px/1 Anton;color:#c6ff00;letter-spacing:2px}
-.t{position:absolute;left:62px;right:80px;top:330px;font:800 52px/1.08 Inter;letter-spacing:-.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ft{position:absolute;left:62px;bottom:38px;font:600 17px/1 'Liberation Mono',monospace;color:#8a96a3;letter-spacing:2px;text-transform:uppercase}
+.logo{font:400 40px/1 Anton;letter-spacing:2px}.logo b{color:#009BFF;font-weight:400}
+.dt{font:600 20px/1 Montserrat,sans-serif;color:#A6A6A6;letter-spacing:2px;text-transform:uppercase}
+.num{position:absolute;left:56px;top:110px;font:400 200px/1 Anton;color:#009BFF;letter-spacing:2px}
+.t{position:absolute;left:62px;right:80px;top:330px;font:800 50px/1.1 Montserrat;letter-spacing:-.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fq{position:absolute;right:56px;bottom:30px;display:flex;align-items:center;gap:14px;font:600 15px/1 Montserrat,sans-serif;color:#A6A6A6;letter-spacing:2px;text-transform:uppercase}.fq img{height:80px}
+.ft{position:absolute;left:62px;bottom:38px;font:600 17px/1 Montserrat,sans-serif;color:#A6A6A6;letter-spacing:2px;text-transform:uppercase}
 </style></head><body><div class="seats"></div><div class="glow"></div><div class="bar"></div>
-<div class="top"><div class="logo">NIL<b>SHEET</b></div><div class="dt">__DT__</div></div>
+<div class="top"><div class="logo">NIL<b>SHEET</b></div><div class="dt">__DT__</div></div><div class="fq"><span>In partnership with</span><img src="__FQLOGO__"></div>
 <div class="num">__NUM__</div><div class="t">__TITLE__</div><div class="ft">__FT__</div></body></html>"""
 
 
@@ -574,7 +589,7 @@ def build_covers(issues):
     chrome = chrome_bin()
     made = 0
     for i in issues:
-        key = hashlib.sha1((i["hook"] + "|" + "|".join(i["cats"][:2]) + "|v1").encode()).hexdigest()[:10]
+        key = hashlib.sha1((i["hook"] + "|" + "|".join(i["cats"][:2]) + "|v3-fq").encode()).hexdigest()[:10]
         name = f'{i["slug"]}-{key}.png'
         path = os.path.join(ROOT, "covers", name)
         if not os.path.exists(path):
@@ -584,7 +599,8 @@ def build_covers(issues):
                 continue
             doc = (COVER_HTML.replace("__DT__", f'{numstr(i)} · {i["date"].strftime("%b")} {i["date"].day}, {i["date"].year}')
                    .replace("__NUM__", numstr(i)).replace("__TITLE__", html.escape(i["hook"]))
-                   .replace("__FT__", html.escape(" · ".join(["Daily NIL intel"] + i["cats"][:2]))))
+                   .replace("__FT__", html.escape(" · ".join(["Daily NIL intel"] + i["cats"][:2])))
+                   .replace("__FQLOGO__", "file://" + os.path.join(ROOT, "assets", "fq-logo-silver.png")))
             with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
                 f.write(doc)
                 tmp = f.name
