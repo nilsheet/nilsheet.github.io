@@ -139,6 +139,11 @@ ICONS = {
     "shoe": "M3 16h18v3H3zM3 16l1-8 5 2 3-2 4 4 5 1v3",
     "dot": "M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
     "bolt": "M13 2L4 14h7l-1 8 9-12h-7z",
+    "cal": "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+    "whistle": "M3 10a6 6 0 1 0 12 0h6V7H9M7 10h.01",
+    "swap": "M4 8h13l-4-4M20 16H7l4 4",
+    "capitol": "M3 21h18M5 21V11M19 21V11M9 21V11M15 21V11M3 11h18L12 4z",
+    "hash": "M5 9h14M5 15h14M10 4L8 20M16 4l-2 16",
 }
 
 
@@ -150,6 +155,14 @@ def icon(name, size=26):
 def sec_icon(title):
     t = title.lower()
     if "top" in t: return "fire"
+    if "calendar" in t or "week ahead" in t: return "cal"
+    if "coach" in t: return "whistle"
+    if "portal" in t or "recruit" in t: return "swap"
+    if "washington" in t or "states" in t: return "capitol"
+    if "numbers" in t: return "hash"
+    if "enforcement" in t or "conference" in t: return "gavel"
+    if "business" in t: return "chart"
+    if "high school" in t: return "school"
     if "policy" in t or "legal" in t or "court" in t: return "gavel"
     if "deal" in t: return "deal"
     if "collective" in t or "rev" in t: return "school"
