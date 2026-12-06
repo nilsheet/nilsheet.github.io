@@ -892,6 +892,8 @@ def main():
               '<span>rkasperlaw@gmail.com · 904.710.3350</span></div></section>')
         with open(os.path.join(ROOT, "thanks.html"), "w", encoding="utf-8") as f:
             f.write(simple_page("Thank you | Kasper Law", "Next steps for your written deal opinion.", th))
+    elif os.path.exists(os.path.join(ROOT, "thanks.html")):
+        os.remove(os.path.join(ROOT, "thanks.html"))  # Kasper Law sales turned off
     cp = counsel_page(promo)
     if cp:
         with open(os.path.join(ROOT, "counsel.html"), "w", encoding="utf-8") as f:
