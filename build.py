@@ -138,6 +138,7 @@ ICONS = {
     "chart": "M3 21h18M6 17V11M11 17V6M16 17v-8M21 17v-4",
     "shoe": "M3 16h18v3H3zM3 16l1-8 5 2 3-2 4 4 5 1v3",
     "dot": "M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+    "bolt": "M13 2L4 14h7l-1 8 9-12h-7z",
 }
 
 
@@ -154,6 +155,7 @@ def sec_icon(title):
     if "collective" in t or "rev" in t: return "school"
     if "market" in t or "capital" in t or "intel" in t: return "chart"
     if "women" in t or "olympic" in t: return "shoe"
+    if "quick" in t: return "bolt"
     return "dot"
 
 
