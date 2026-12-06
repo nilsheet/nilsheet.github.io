@@ -425,12 +425,15 @@ def issue_body_html(i):
     def sec(m):
         nonlocal n
         n += 1
-        title = _plain(re.sub(r"<[^>]+>", "", m.group(2)))
+        title = html.unescape(_plain(re.sub(r"<[^>]+>", "", m.group(2))))
         title = re.sub(r"^[^A-Za-z0-9]+", "", title).strip()
         ic = icon(sec_icon(title))
+        tl = title.lower()
+        cls = "sec compact" if ("quick" in tl or "calendar" in tl or "numbers" in tl) else "sec"
         toc.append(f'<a href="#s{n}">{icon(sec_icon(title), 18)} {html.escape(title)}</a>')
-        return f'<h2 class="sec" id="s{n}"><span class="emo">{ic}</span>{html.escape(title)}</h2>'
+        return f'<h2 class="{cls}" id="s{n}"><span class="emo">{ic}</span>{html.escape(title)}</h2>'
     content = re.sub(r"<h([23])[^>]*>(.*?)</h\1>", sec, content, flags=re.S)
+    content = re.sub(r"Why it matters:\s*", '<span class="wim">Why it matters</span>', content)
     content = content.replace("<a href=", '<a target="_blank" rel="noopener" href=')
     return content, "".join(toc), n
 

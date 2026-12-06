@@ -205,3 +205,11 @@ header.top .fqp{margin-left:18px;padding-left:18px;border-left:1px solid var(--l
 footer .fqp img{height:56px}
 .issue-cover-co{font:600 11px Montserrat}
 @media(max-width:720px){header.top .fqp span{display:none}header.top .fqp img{height:24px}}
+
+/* segment polish */
+.wim{display:block;margin:12px 0 4px;font:700 11px/1 Montserrat,Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--hot)}
+h2.sec.compact + ul > li{padding-top:10px!important;padding-bottom:10px!important;border-bottom:1px solid var(--line)}
+h2.sec.compact + ul > li p, h2.sec.compact + ul > li{font-size:15px;line-height:1.55}
+h2.sec.compact + ul > li strong{font-weight:700}
+h2.sec.compact + ul > li strong + br{display:none}
+.body h2.sec.compact + ul > li strong:first-child{display:inline;font-size:15.5px;margin:0}
