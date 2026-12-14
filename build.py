@@ -295,6 +295,21 @@ def sub_card():
             + sub_form("subf stack", "you@school.edu", "Subscribe", "sidebar") + '</div>')
 
 
+def share_bar(i, where="top"):
+    from urllib.parse import quote
+    url = f'{SITE_URL}/issues/{i["slug"]}.html'
+    title = f'NIL Sheet {numstr(i)}: {i["hook"]}'
+    u, t = quote(url, safe=""), quote(title, safe="")
+    mail = quote(f'{title}\n\n{i["dek"] or ""}\n\n{url}', safe="")
+    lbl = "Share this issue" if where == "top" else "Know someone who follows NIL? Pass it on"
+    return (f'<div class="sharebar {where}"><span class="sl">{lbl}</span>'
+            f'<a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener">LinkedIn</a>'
+            f'<a class="sh" href="https://x.com/intent/post?text={t}&url={u}" target="_blank" rel="noopener">X</a>'
+            f'<a class="sh" href="mailto:?subject={t}&body={mail}">Email</a>'
+            f'<button class="sh" type="button" onclick="var b=this;navigator.clipboard.writeText(\'{url}\').then(function(){{b.textContent=\'Link copied\';setTimeout(function(){{b.textContent=\'Copy link\'}},1800)}})">Copy link</button>'
+            '</div>')
+
+
 def mobile_bar():
     return ('<div class="mbar" id="mbar"><span>Get the daily NIL brief</span><a class="btn" href="#subscribe">Subscribe</a>'
             '<button aria-label="Close" onclick="this.parentNode.remove();try{sessionStorage.mb=1}catch(e){}">×</button></div>'
@@ -461,10 +476,10 @@ def issue_page(i, prev_i, next_i, promo):
             + '<div class="progress" id="pg"></div>' + topbar(depth) + '<div class="wrap">'
             + f'<section class="issue-head"><div class="kicker">Issue {numstr(i)} · {wd(i)} · {html.escape(i["date"].strftime("%b"))} {i["date"].day}, {i["date"].year}</div>'
             + f'<h1>{html.escape(i["hook"])}</h1>' + (f'<p class="dek">{html.escape(i["dek"])}</p>' if i["dek"] else "")
-            + f'<div class="meta">{meta}</div></section>' + cover
+            + f'<div class="meta">{meta}</div>' + share_bar(i, "top") + '</section>' + cover
             + sub_strip()
             + (f'<div class="layout"><aside class="toc">{toc}{sub_card()}</aside><article class="body">{body}</article></div>' if nsec else f'<div class="layout" style="grid-template-columns:minmax(0,860px)"><article class="body">{body}</article></div>')
-            + ("" if placed else promo_block(promo, i)) + pn + subscribe_block() + '</div>' + footer_html(depth) + mobile_bar()
+            + ("" if placed else promo_block(promo, i)) + share_bar(i, "bottom") + pn + subscribe_block() + '</div>' + footer_html(depth) + mobile_bar()
             + "<script>addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})</script></body></html>").replace("{UP}", "../")
 
 

@@ -213,3 +213,9 @@ h2.sec.compact + ul > li p, h2.sec.compact + ul > li{font-size:15px;line-height:
 h2.sec.compact + ul > li strong{font-weight:700}
 h2.sec.compact + ul > li strong + br{display:none}
 .body h2.sec.compact + ul > li strong:first-child{display:inline;font-size:15.5px;margin:0}
+.sharebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
+.sharebar.bottom{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.sharebar .sl{font:700 11px/1 Montserrat,Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.sharebar.bottom .sl{flex-basis:100%;margin:0 0 4px;font-size:12px;letter-spacing:.6px;text-transform:none;color:var(--ink)}
+.sharebar .sh{font:600 13px/1 Montserrat,Arial,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.sharebar .sh:hover{border-color:var(--hot);color:var(--hot)}
