@@ -232,7 +232,7 @@ COUNTER_JS = ("<script>(function(){try{var ns='nilsheet-gh',p=location.pathname.
 
 # Visitor analytics (countries and referring sites): the GoatCounter account name, e.g. "nilsheet" for
 # nilsheet.goatcounter.com. Leave empty to turn it off. Runs alongside COUNTER_JS, which stays as is.
-GOATCOUNTER = ""
+GOATCOUNTER = "nilsheet"
 ANALYTICS_JS = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
                 if GOATCOUNTER else "")
 
