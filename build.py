@@ -230,6 +230,13 @@ COUNTER_JS = ("<script>(function(){try{var ns='nilsheet-gh',p=location.pathname.
     "k.forEach(function(x){fetch('https://abacus.jasoncameron.dev/hit/'+ns+'/'+x,{keepalive:true}).catch(function(){})})}catch(e){}})();</script>")
 
 
+# Visitor analytics (countries and referring sites): the GoatCounter account name, e.g. "nilsheet" for
+# nilsheet.goatcounter.com. Leave empty to turn it off. Runs alongside COUNTER_JS, which stays as is.
+GOATCOUNTER = ""
+ANALYTICS_JS = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+                if GOATCOUNTER else "")
+
+
 def head_html(title, desc, depth, og_image=None, url=None):
     up = "../" * depth
     og = ""
@@ -242,7 +249,7 @@ def head_html(title, desc, depth, og_image=None, url=None):
             f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
             f'<meta name="theme-color" content="#000000">{og}'
             f'<link rel="alternate" type="application/rss+xml" title="NIL SHEET" href="{up}feed.xml">'
-            f'{FONTS}<link rel="stylesheet" href="{up}style.css">{COUNTER_JS}</head><body>')
+            f'{FONTS}<link rel="stylesheet" href="{up}style.css">{COUNTER_JS}{ANALYTICS_JS}</head><body>')
 
 
 def fq_mark(up):
