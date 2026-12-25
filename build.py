@@ -233,7 +233,21 @@ COUNTER_JS = ("<script>(function(){try{var ns='nilsheet-gh',p=location.pathname.
 # Visitor analytics (countries and referring sites): the GoatCounter account name, e.g. "nilsheet" for
 # nilsheet.goatcounter.com. Leave empty to turn it off. Runs alongside COUNTER_JS, which stays as is.
 GOATCOUNTER = "nilsheet"
-ANALYTICS_JS = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+# Names each visit's channel (LinkedIn, Facebook, Google, Email...) from a ?ref= or ?utm_source= tag, the app's
+# built-in browser, or the referring site, and keeps it while the visitor moves around the site. Other referring
+# sites are passed on as they are. On any error GoatCounter falls back to the plain referrer.
+CHANNEL_JS = (r"""<script>window.goatcounter={referrer:function(r){try{"""
+    r"""var S=[['LinkedIn',/(^|\.)(linkedin\.com|lnkd\.in)$|^com\.linkedin\.|^linkedin$/],['Facebook',/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$|^com\.facebook\.|^(facebook|fb)$/],"""
+    r"""['Instagram',/(^|\.)instagram\.com$|^com\.instagram\.|^(instagram|ig)$/],['Threads',/(^|\.)threads\.(net|com)$|^threads$/],['X',/(^|\.)(twitter\.com|x\.com|t\.co)$|^com\.twitter\.|^(x|twitter)$/],"""
+    r"""['TikTok',/(^|\.)tiktok\.com$|^com\.zhiliaoapp\.|^tiktok$/],['Bluesky',/(^|\.)bsky\.(app|social)$|^bluesky$/],['YouTube',/(^|\.)(youtube\.com|youtu\.be)$|^youtube$/],['Reddit',/(^|\.)reddit\.com$|^reddit$/],"""
+    r"""['Email',/^(mail|outlook|webmail)\.|(^|\.)buttondown\.(com|email)$|^com\.google\.android\.gm$|^(email|newsletter|buttondown)$/],"""
+    r"""['Google',/(^|\.)google\.[a-z.]+$|^com\.google\.android\.googlequicksearchbox$|^google$/],['Bing',/(^|\.)bing\.com$|^bing$/],['Yahoo',/(^|\.)search\.yahoo\.com$|^yahoo$/],['DuckDuckGo',/(^|\.)duckduckgo\.com$/]],"""
+    r"""U=[['LinkedIn',/LinkedInApp/i],['Instagram',/Instagram/],['Threads',/Barcelona/],['Facebook',/FBAN|FBAV|FB_IAB/],['TikTok',/musical_ly|BytedanceWebview|TikTok/i],['X',/Twitter/]],"""
+    r"""m=function(L,v){for(var i=0;i<L.length;i++)if(L[i][1].test(v))return L[i][0];return ''},"""
+    r"""q=new URLSearchParams(location.search),t=(q.get('utm_source')||q.get('ref')||'').trim().toLowerCase(),h='';try{h=new URL(r).hostname.toLowerCase()}catch(e){}"""
+    r"""var own=h===location.hostname,c=(t&&(m(S,t)||t))||m(U,navigator.userAgent)||(!own&&h&&m(S,h))||'',K='ns_src',v=c||(own?'':r||'');"""
+    r"""try{if(v)sessionStorage.setItem(K,v);else if(own)v=sessionStorage.getItem(K)||''}catch(e){}return v}catch(e){return r}}};</script>""")
+ANALYTICS_JS = (f'{CHANNEL_JS}<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
                 if GOATCOUNTER else "")
 
 
